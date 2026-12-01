@@ -10,5 +10,7 @@
   },
   "homepage": "https://www.lonio.io/en-gb",
   "license": "Apache-2.0",
-  "keywords": ["ecommerce", "storefront", "catalog", "inventory", "reservations", "purchasing"]
+  "keywords": ["ecommerce", "storefront", "catalog", "inventory", "reservations", "purchasing"],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.lonio.io/en-gb/privacy-policy"
 }
