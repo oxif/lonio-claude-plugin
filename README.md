@@ -16,7 +16,7 @@ Lonio connects Claude to the one Lonio store you sign in to, so you can do day-t
 ## What the plugin contains
 
 - One remote MCP server, `https://mcp.lonio.io/mcp`. You sign in with your Lonio dashboard account, and every call runs with your own permissions.
-- One skill, `get-started`, that explains how to find a record, preview a change and undo one.
+- Six skills. `get-started` explains how to find a record, preview a change and undo one.
 
 The plugin has no hooks, commands, scripts or local programs. It sends data only to the Lonio MCP server above and stores nothing itself.
 

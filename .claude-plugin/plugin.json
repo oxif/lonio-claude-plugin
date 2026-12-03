@@ -1,7 +1,7 @@
 {
   "name": "lonio",
   "displayName": "Lonio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Work on your Lonio store from Claude: storefront content, catalog, inventory, sales documents, marketing, purchasing, reservations and reports, with the permissions of the signed-in user.",
   "author": {
     "name": "OXIF GmbH",
