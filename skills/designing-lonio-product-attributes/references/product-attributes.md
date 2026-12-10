@@ -228,66 +228,63 @@ The locale codes below are placeholders. Use the store's codes from the schema r
 
 ### Create a text swatch attribute with options (preview first)
 
-```json
-{
-  "code": "fabric",
-  "name": "Fabric",
-  "type": "text_swatch",
-  "backend_type": "string",
-  "is_filterable": true,
-  "is_searchable": true,
-  "is_multi_locale": false,
-  "labels": [
-    { "locale": "en_US", "value": "Fabric" },
-    { "locale": "de_AT", "value": "Stoff" }
-  ],
-  "options": [
-    {
-      "type": "text_swatch",
-      "sku": "COT",
-      "value": "cotton",
-      "default": true,
-      "position": 0,
-      "labels": [
-        { "locale": "en_US", "value": "Cotton" },
-        { "locale": "de_AT", "value": "Baumwolle" }
-      ]
-    },
-    {
-      "type": "text_swatch",
-      "sku": "LIN",
-      "value": "linen",
-      "default": false,
-      "position": 1,
-      "labels": [
-        { "locale": "en_US", "value": "Linen" },
-        { "locale": "de_AT", "value": "Leinen" }
-      ]
-    }
-  ],
-  "dry_run": true,
-  "idempotency_key": "create-attribute-fabric-1"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `fabric` |
+| `name` | string | `Fabric` |
+| `type` | string | `text_swatch` |
+| `backend_type` | string | `string` |
+| `is_filterable` | boolean | `true` |
+| `is_searchable` | boolean | `true` |
+| `is_multi_locale` | boolean | `false` |
+| `labels` | array of objects | 2 items, in the `labels[]` table |
+| `options` | array of objects | 2 items, in the `options[]` table |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `create-attribute-fabric-1` |
+
+`labels[]`, one row per item:
+
+| `locale` (string) | `value` (string) |
+|---|---|
+| `en_US` | `Fabric` |
+| `de_AT` | `Stoff` |
+
+`options[]`, one row per item:
+
+| # | `type` (string) | `sku` (string) | `value` (string) | `default` (boolean) | `position` (number) | `labels` (array of objects) |
+|---|---|---|---|---|---|---|
+| 1 | `text_swatch` | `COT` | `cotton` | `true` | `0` | 2 items, in the `options[].labels[]` table |
+| 2 | `text_swatch` | `LIN` | `linen` | `false` | `1` | 2 items, in the `options[].labels[]` table |
+
+`options[].labels[]`, one row per item:
+
+| `options[]` # | `locale` (string) | `value` (string) |
+|---|---|---|
+| 1 | `en_US` | `Cotton` |
+| 1 | `de_AT` | `Baumwolle` |
+| 2 | `en_US` | `Linen` |
+| 2 | `de_AT` | `Leinen` |
 
 After the user agrees, send the same payload without `dry_run`.
 
 ### Create a numeric attribute
 
-```json
-{
-  "code": "weight-grams",
-  "name": "Weight in grams",
-  "type": "integer",
-  "backend_type": "integer",
-  "is_filterable": true,
-  "labels": [
-    { "locale": "en_US", "value": "Weight (g)" },
-    { "locale": "de_AT", "value": "Gewicht (g)" }
-  ],
-  "idempotency_key": "create-attribute-weight-grams-1"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `weight-grams` |
+| `name` | string | `Weight in grams` |
+| `type` | string | `integer` |
+| `backend_type` | string | `integer` |
+| `is_filterable` | boolean | `true` |
+| `labels` | array of objects | 2 items, in the `labels[]` table |
+| `idempotency_key` | string | `create-attribute-weight-grams-1` |
+
+`labels[]`, one row per item:
+
+| `locale` (string) | `value` (string) |
+|---|---|
+| `en_US` | `Weight (g)` |
+| `de_AT` | `Gewicht (g)` |
 
 For a number with decimals use `"type": "decimal", "backend_type": "decimal"`. A code sent as `weight_grams` is stored as `weight-grams`.
 
@@ -295,60 +292,39 @@ For a number with decimals use `"type": "decimal", "backend_type": "decimal"`. A
 
 The read returned options 101 (cotton) and 102 (linen). Every kept option is sent with its `id` and its labels:
 
-```json
-{
-  "id": "41",
-  "expected_version": "2026-11-30T10:15:00+00:00",
-  "options": [
-    {
-      "id": 101,
-      "type": "text_swatch",
-      "sku": "COT",
-      "value": "cotton",
-      "default": true,
-      "position": 0,
-      "labels": [
-        { "locale": "en_US", "value": "Cotton" },
-        { "locale": "de_AT", "value": "Baumwolle" }
-      ]
-    },
-    {
-      "id": 102,
-      "type": "text_swatch",
-      "sku": "LIN",
-      "value": "linen",
-      "default": false,
-      "position": 1,
-      "labels": [
-        { "locale": "en_US", "value": "Linen" },
-        { "locale": "de_AT", "value": "Leinen" }
-      ]
-    },
-    {
-      "type": "text_swatch",
-      "sku": "WOO",
-      "value": "wool",
-      "default": false,
-      "position": 2,
-      "labels": [
-        { "locale": "en_US", "value": "Wool" },
-        { "locale": "de_AT", "value": "Wolle" }
-      ]
-    }
-  ],
-  "dry_run": true,
-  "idempotency_key": "update-attribute-41-add-wool"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `41` |
+| `expected_version` | string | `2026-11-30T10:15:00+00:00` |
+| `options` | array of objects | 3 items, in the `options[]` table |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `update-attribute-41-add-wool` |
+
+`options[]`, one row per item:
+
+| # | `id` (number) | `type` (string) | `sku` (string) | `value` (string) | `default` (boolean) | `position` (number) | `labels` (array of objects) |
+|---|---|---|---|---|---|---|---|
+| 1 | `101` | `text_swatch` | `COT` | `cotton` | `true` | `0` | 2 items, in the `options[].labels[]` table |
+| 2 | `102` | `text_swatch` | `LIN` | `linen` | `false` | `1` | 2 items, in the `options[].labels[]` table |
+| 3 | (absent) | `text_swatch` | `WOO` | `wool` | `false` | `2` | 2 items, in the `options[].labels[]` table |
+
+`options[].labels[]`, one row per item:
+
+| `options[]` # | `locale` (string) | `value` (string) |
+|---|---|---|
+| 1 | `en_US` | `Cotton` |
+| 1 | `de_AT` | `Baumwolle` |
+| 2 | `en_US` | `Linen` |
+| 2 | `de_AT` | `Leinen` |
+| 3 | `en_US` | `Wool` |
+| 3 | `de_AT` | `Wolle` |
 
 ### Make an existing attribute a shop filter
 
 Only the flag is sent; everything else keeps its value:
 
-```json
-{
-  "id": "41",
-  "is_filterable": true,
-  "idempotency_key": "update-attribute-41-filterable"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `41` |
+| `is_filterable` | boolean | `true` |
+| `idempotency_key` | string | `update-attribute-41-filterable` |

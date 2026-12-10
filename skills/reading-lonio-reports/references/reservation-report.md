@@ -48,9 +48,11 @@ Bookings are in a window when they start inside it (except in `occupancy`, which
 
 ## overview
 
-```json
-{ "report": "overview", "start": "2026-11-01", "end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `overview` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
 
 `summary`:
 
@@ -75,9 +77,11 @@ Bookings are in a window when they start inside it (except in `occupancy`, which
 
 ## demand
 
-```json
-{ "report": "demand", "start": "2026-11-01", "end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `demand` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
 
 `summary`: the window, `events_total`, `avg_party_size`, `avg_lead_time_hours`, `confirmed_count`, `completed_count`, `pending_count`, `cancelled_count`, `no_show_count`.
 
@@ -89,9 +93,12 @@ Bookings are in a window when they start inside it (except in `occupancy`, which
 
 ## occupancy
 
-```json
-{ "report": "occupancy", "start": "2026-11-01", "end": "2026-11-30", "timezone": "Europe/Vienna" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `occupancy` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
+| `timezone` | string | `Europe/Vienna` |
 
 Output: `count` (number of resources) and `data`, one row per resource, sorted by name:
 
@@ -112,9 +119,11 @@ Caveats to state:
 
 ## tasks
 
-```json
-{ "report": "tasks", "start": "2026-11-01", "end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `tasks` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
 
 Tasks count when they start or end in the window, or run across the whole window.
 
@@ -127,9 +136,11 @@ Tasks count when they start or end in the window, or run across the whole window
 
 ## events
 
-```json
-{ "report": "events", "start": "2026-11-01", "end": "2026-11-07" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `events` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-07` |
 
 Output: `count` (number of days) and `data`, one row per day:
 

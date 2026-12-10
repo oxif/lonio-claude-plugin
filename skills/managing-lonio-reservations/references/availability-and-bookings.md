@@ -79,16 +79,8 @@ Slots: starting at `start_at`, one candidate every `slot_interval_minutes` of th
 
 Output:
 
-```text
-range: start_at, end_at, timezone, channel ("admin"), duration_minutes, party_size
-resources[]:
-  id, group_id, type, name, status, room_state, active,
-  capacity, capacity_on_request, min_party_size, max_party_size,
-  min_duration_minutes, max_duration_minutes,
-  online_bookable, exclusive_only, member_resource_ids,
-  capabilities, configuration, workflow,
-  party_size, channel, availability_status, blocks[], slots[]
-```
+- `range`: `start_at`, `end_at`, `timezone`, `channel` (`"admin"`), `duration_minutes`, `party_size`
+- `resources[]`: `id`, `group_id`, `type`, `name`, `status`, `room_state`, `active`, `capacity`, `capacity_on_request`, `min_party_size`, `max_party_size`, `min_duration_minutes`, `max_duration_minutes`, `online_bookable`, `exclusive_only`, `member_resource_ids`, `capabilities`, `configuration`, `workflow`, `party_size`, `channel`, `availability_status`, `blocks[]`, `slots[]`
 
 - `capacity`, durations and flags are the effective values (stored value or type default).
 - `capabilities`: `supports_party_size`, `supports_items`, `supports_documents`, `supports_orders`, `supports_multiple_open_orders`.
@@ -122,14 +114,8 @@ Slots: one every `slot_interval_minutes` from the opening time. Each slot runs u
 
 Output:
 
-```text
-range: mode ("service"), service_date, opening_at, closing_at, timezone, channel ("admin"), party_size
-resources[]:
-  id, name, type, group { id, name } or null, group_id,
-  capacity, capacity_on_request, min_party_size, max_party_size,
-  online_bookable, exclusive_only, member_resource_ids, slot_interval_minutes,
-  party_size, channel, availability_status, slots[]
-```
+- `range`: `mode` (`"service"`), `service_date`, `opening_at`, `closing_at`, `timezone`, `channel` (`"admin"`), `party_size`
+- `resources[]`: `id`, `name`, `type`, `group` (`id`, `name`) or null, `group_id`, `capacity`, `capacity_on_request`, `min_party_size`, `max_party_size`, `online_bookable`, `exclusive_only`, `member_resource_ids`, `slot_interval_minutes`, `party_size`, `channel`, `availability_status`, `slots[]`
 
 `availability_status` is `available` when at least one slot is free, otherwise `restricted`. There is no `blocks` list in this mode.
 
@@ -137,67 +123,55 @@ resources[]:
 
 Window mode, a group of tables, Saturday evening, two hours, four guests:
 
-```json
-{
-  "group_id": "<group id>",
-  "start_at": "2026-12-12T18:00:00+01:00",
-  "end_at": "2026-12-12T22:00:00+01:00",
-  "duration_minutes": 120,
-  "party_size": 4,
-  "timezone": "Europe/Vienna"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `group_id` | string | `<group id>` |
+| `start_at` | string | `2026-12-12T18:00:00+01:00` |
+| `end_at` | string | `2026-12-12T22:00:00+01:00` |
+| `duration_minutes` | number | `120` |
+| `party_size` | number | `4` |
+| `timezone` | string | `Europe/Vienna` |
 
 Shortened result for one table with a 15-minute interval and a booking from 18:00 to 19:30 (`capabilities`, `configuration` and `workflow` left out):
 
-```json
-{
-  "range": {
-    "start_at": "2026-12-12T18:00:00+01:00",
-    "end_at": "2026-12-12T22:00:00+01:00",
-    "timezone": "Europe/Vienna",
-    "channel": "admin",
-    "duration_minutes": 120,
-    "party_size": 4
-  },
-  "resources": [
-    {
-      "id": "<table id>",
-      "type": "table",
-      "name": "Table 12",
-      "capacity": 4,
-      "max_party_size": 4,
-      "availability_status": "restricted",
-      "blocks": [
-        {
-          "type": "event",
-          "impact": "occupied",
-          "start_at": "2026-12-12T18:00:00+01:00",
-          "end_at": "2026-12-12T19:30:00+01:00",
-          "status": "confirmed",
-          "reference": "<booking number>"
-        }
-      ],
-      "slots": [
-        { "start_at": "2026-12-12T19:30:00+01:00", "end_at": "2026-12-12T21:30:00+01:00", "duration_minutes": 120 },
-        { "start_at": "2026-12-12T19:45:00+01:00", "end_at": "2026-12-12T21:45:00+01:00", "duration_minutes": 120 },
-        { "start_at": "2026-12-12T20:00:00+01:00", "end_at": "2026-12-12T22:00:00+01:00", "duration_minutes": 120 }
-      ]
-    }
-  ]
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `range.start_at` | string | `2026-12-12T18:00:00+01:00` |
+| `range.end_at` | string | `2026-12-12T22:00:00+01:00` |
+| `range.timezone` | string | `Europe/Vienna` |
+| `range.channel` | string | `admin` |
+| `range.duration_minutes` | number | `120` |
+| `range.party_size` | number | `4` |
+| `resources` | array of objects | one item, in the `resources[]` table |
+
+`resources[]`, one row per item:
+
+| # | `id` (string) | `type` (string) | `name` (string) | `capacity` (number) | `max_party_size` (number) | `availability_status` (string) | `blocks` (array of objects) | `slots` (array of objects) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `<table id>` | `table` | `Table 12` | `4` | `4` | `restricted` | one item, in the `resources[].blocks[]` table | 3 items, in the `resources[].slots[]` table |
+
+`resources[].blocks[]`, one row per item:
+
+| `resources[]` # | `type` (string) | `impact` (string) | `start_at` (string) | `end_at` (string) | `status` (string) | `reference` (string) |
+|---|---|---|---|---|---|---|
+| 1 | `event` | `occupied` | `2026-12-12T18:00:00+01:00` | `2026-12-12T19:30:00+01:00` | `confirmed` | `<booking number>` |
+
+`resources[].slots[]`, one row per item:
+
+| `resources[]` # | `start_at` (string) | `end_at` (string) | `duration_minutes` (number) |
+|---|---|---|---|
+| 1 | `2026-12-12T19:30:00+01:00` | `2026-12-12T21:30:00+01:00` | `120` |
+| 1 | `2026-12-12T19:45:00+01:00` | `2026-12-12T21:45:00+01:00` | `120` |
+| 1 | `2026-12-12T20:00:00+01:00` | `2026-12-12T22:00:00+01:00` | `120` |
 
 Service mode, same group and party, in a service-day venue:
 
-```json
-{
-  "mode": "service",
-  "date": "2026-12-12",
-  "group_id": "<group id>",
-  "party_size": 4
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `mode` | string | `service` |
+| `date` | string | `2026-12-12` |
+| `group_id` | string | `<group id>` |
+| `party_size` | number | `4` |
 
 Errors: `validation_failed` (missing `resource_id`/`group_id`, `end_at` not after `start_at`, missing `duration_minutes`, wrong `date` format, unknown time zone or ID), `rejected` (service mode in a slot-mode venue), `forbidden`.
 
@@ -345,32 +319,28 @@ Undo: there is no tool to cancel or delete a booking. A draft that nobody confir
 
 Example, a draft for four at Table 12:
 
-```json
-{
-  "resource_id": "<table id>",
-  "start_at": "2026-12-12T19:30:00+01:00",
-  "end_at": "2026-12-12T21:30:00+01:00",
-  "booking_kind": "table",
-  "party_size": 4,
-  "duration_minutes": 120,
-  "timezone": "Europe/Vienna",
-  "idempotency_key": "draft-table-12-2026-12-12-1930"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `resource_id` | string | `<table id>` |
+| `start_at` | string | `2026-12-12T19:30:00+01:00` |
+| `end_at` | string | `2026-12-12T21:30:00+01:00` |
+| `booking_kind` | string | `table` |
+| `party_size` | number | `4` |
+| `duration_minutes` | number | `120` |
+| `timezone` | string | `Europe/Vienna` |
+| `idempotency_key` | string | `draft-table-12-2026-12-12-1930` |
 
 Joining two tables for six guests:
 
-```json
-{
-  "resource_id": "<table 12 id>",
-  "support_resource_ids": ["<table 13 id>"],
-  "start_at": "2026-12-12T19:30:00+01:00",
-  "end_at": "2026-12-12T21:30:00+01:00",
-  "party_size": 6,
-  "timezone": "Europe/Vienna",
-  "idempotency_key": "draft-tables-12-13-2026-12-12-1930"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `resource_id` | string | `<table 12 id>` |
+| `support_resource_ids` | array of string | `<table 13 id>` |
+| `start_at` | string | `2026-12-12T19:30:00+01:00` |
+| `end_at` | string | `2026-12-12T21:30:00+01:00` |
+| `party_size` | number | `6` |
+| `timezone` | string | `Europe/Vienna` |
+| `idempotency_key` | string | `draft-tables-12-13-2026-12-12-1930` |
 
 ## Lonio:reservation_booking_update
 
@@ -401,13 +371,11 @@ Side effects: the hold is renewed for 15 minutes; open staff screens get a live 
 
 Example, moving a draft 30 minutes later:
 
-```json
-{
-  "id": "<booking id>",
-  "start_at": "2026-12-12T20:00:00+01:00",
-  "idempotency_key": "move-draft-2000"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `<booking id>` |
+| `start_at` | string | `2026-12-12T20:00:00+01:00` |
+| `idempotency_key` | string | `move-draft-2000` |
 
 ## Errors
 

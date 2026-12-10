@@ -214,32 +214,28 @@ Changes a switched-off template. Fields that are not sent keep their values.
 
 This template belongs to a draft campaign that hands out a coupon, so every recipient has a customer account. Replace the shop sentence and the unsubscribe sentence with what the user gives you.
 
-```json
-{
-  "name": "Spring voucher 2027 - English",
-  "channel": "email",
-  "locale": "en",
-  "subject": "Your spring voucher is here",
-  "preview_text": "10% off your next order until 30 April",
-  "content": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222;padding:24px;\"><p>10% off your next order until 30 April.</p><p>Hello {{ customer.first_name }},</p><p>Thank you for shopping with us. Here is your personal code:</p><p style=\"font-size:22px;font-weight:bold;letter-spacing:1px;\">{{ coupon.code }}</p><p>The code works once, with your customer account.</p><p>Visit our shop for the whole spring range.</p><p style=\"font-size:12px;color:#666666;\">You receive this email because you subscribed to our newsletter. To unsubscribe, (the way the user gives you).</p></td></tr></table>",
-  "campaign_id": "0f8b1f2e-5c1a-4d7e-9a3b-2c4d5e6f7a81",
-  "dry_run": true,
-  "idempotency_key": "tpl-spring-voucher-2027-en-1"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `name` | string | `Spring voucher 2027 - English` |
+| `channel` | string | `email` |
+| `locale` | string | `en` |
+| `subject` | string | `Your spring voucher is here` |
+| `preview_text` | string | `10% off your next order until 30 April` |
+| `content` | string | The email body as an HTML string. Here: the offer line «10% off your next order until 30 April.», a greeting with the `customer.first_name` placeholder, a thank-you line, the `coupon.code` placeholder in large bold type, «The code works once, with your customer account.», the shop sentence, and the unsubscribe sentence in small grey type. |
+| `campaign_id` | string | `0f8b1f2e-5c1a-4d7e-9a3b-2c4d5e6f7a81` |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `tpl-spring-voucher-2027-en-1` |
 
 After the user approves the preview, send the same payload with `"dry_run": false` and the same `idempotency_key`.
 
 ### Change the subject of a switched-off template
 
-```json
-{
-  "id": "6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
-  "subject": "Last days for your spring voucher",
-  "expected_version": "2027-03-02T10:15:00+00:00",
-  "idempotency_key": "tpl-spring-voucher-2027-en-subject-2"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d` |
+| `subject` | string | `Last days for your spring voucher` |
+| `expected_version` | string | `2027-03-02T10:15:00+00:00` |
+| `idempotency_key` | string | `tpl-spring-voucher-2027-en-subject-2` |
 
 ## 11. Errors
 

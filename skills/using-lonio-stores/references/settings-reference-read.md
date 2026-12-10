@@ -32,12 +32,18 @@ Rows are ordered by ID, lowest first.
 
 ## Output
 
-```json
-{
-  "data": [ { "id": 1, "code": "EUR", "name": "Euro", "symbol": "€", "precision": 2 } ],
-  "meta": { "total": 1, "current_page": 1, "last_page": 1 }
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `data` | array of objects | one item, in the `data[]` table |
+| `meta.total` | number | `1` |
+| `meta.current_page` | number | `1` |
+| `meta.last_page` | number | `1` |
+
+`data[]`, one row per item:
+
+| `id` (number) | `code` (string) | `name` (string) | `symbol` (string) | `precision` (number) |
+|---|---|---|---|---|
+| `1` | `EUR` | `Euro` | `€` | `2` |
 
 `meta` has `total`, `current_page` and `last_page`.
 
@@ -74,27 +80,29 @@ The skills for those areas give the exact fields.
 
 All currencies:
 
-```json
-{ "type": "currencies" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `type` | string | `currencies` |
 
 Find a country, then its states:
 
-```json
-{ "type": "countries", "search": "Austria" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `type` | string | `countries` |
+| `search` | string | `Austria` |
 
-```json
-{ "type": "states", "country_id": 14 }
-```
+| Field | Type | Value |
+|---|---|---|
+| `type` | string | `states` |
+| `country_id` | number | `14` |
 
 Use the `id` the first call returned as `country_id`; 14 is only an example.
 
 Order statuses, to name the `status_id` values of orders:
 
-```json
-{ "type": "order_statuses" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `type` | string | `order_statuses` |
 
 ## Errors
 

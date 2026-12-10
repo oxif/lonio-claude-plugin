@@ -98,9 +98,11 @@ Follow these steps for every create or update.
 
 A successful write returns:
 
-```json
-{ "ok": true, "id": "<record id>", "revision_no": 4 }
-```
+| Field | Type | Value |
+|---|---|---|
+| `ok` | boolean | `true` |
+| `id` | string | `<record id>` |
+| `revision_no` | number | `4` |
 
 A dry run returns `ok`, `dry_run: true`, `valid: true`, `operation` (`create` or `update`), `would_write` (the validated payload) and, for an update, `id` and `changed` (simple fields with `from` and `to`).
 
@@ -162,9 +164,11 @@ Details: [customer-data-and-safety.md](references/customer-data-and-safety.md).
 
 Other tools take IDs of currencies, countries, states, units, tax classes, tax rates, payment methods and order statuses. Get them with `Lonio:settings_reference_read`:
 
-```json
-{ "type": "states", "country_id": 14, "search": "Wien" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `type` | string | `states` |
+| `country_id` | number | `14` |
+| `search` | string | `Wien` |
 
 - `type` is required: `currencies`, `countries`, `states`, `units`, `tax_classes`, `tax_rates`, `payment_methods` or `order_statuses`.
 - `search` matches part of the name (up to 100 characters). `country_id` filters states only.

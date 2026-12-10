@@ -89,27 +89,35 @@ Read the structure that comes back. Do not assume section or field names that ar
 
 Income statement for a year to date:
 
-```json
-{ "report": "income_statement", "date_start": "2026-01-01", "date_end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `income_statement` |
+| `date_start` | string | `2026-01-01` |
+| `date_end` | string | `2026-11-30` |
 
 Balance sheet at the end of a month:
 
-```json
-{ "report": "balance_sheet", "date_start": "2026-01-01", "date_end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `balance_sheet` |
+| `date_start` | string | `2026-01-01` |
+| `date_end` | string | `2026-11-30` |
 
 Trial balance for a period the user named:
 
-```json
-{ "report": "trial_balance", "period_id": "<period ID from the user>" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `trial_balance` |
+| `period_id` | string | `<period ID from the user>` |
 
 Cash flow in one currency:
 
-```json
-{ "report": "cash_flow", "date_start": "2026-11-01", "date_end": "2026-11-30", "currency_id": 1 }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `cash_flow` |
+| `date_start` | string | `2026-11-01` |
+| `date_end` | string | `2026-11-30` |
+| `currency_id` | number | `1` |
 
 Take `currency_id` from `Lonio:settings_reference_read`; 1 is only an example.
 

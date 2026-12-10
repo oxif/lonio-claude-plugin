@@ -223,36 +223,32 @@ Same fields as create, all optional, plus `id` (required) and `expected_version`
 
 ### Draft a broadcast campaign (preview first)
 
-```json
-{
-  "name": "Spring voucher 2027 - English",
-  "code": "spring-voucher-2027-en",
-  "description": "10% voucher for English-speaking VIP customers",
-  "channel": "email",
-  "audience_id": "5d2e8c41-7b3a-4f10-8e6d-9a1b2c3d4e5f",
-  "segment_id": "8a7b6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d",
-  "provider_connection_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
-  "marketing_discount_id": "1e2d3c4b-5a69-4788-9a0b-c1d2e3f4a5b6",
-  "timezone": "Europe/Berlin",
-  "dry_run": true,
-  "idempotency_key": "cmp-spring-voucher-2027-en-1"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `name` | string | `Spring voucher 2027 - English` |
+| `code` | string | `spring-voucher-2027-en` |
+| `description` | string | `10% voucher for English-speaking VIP customers` |
+| `channel` | string | `email` |
+| `audience_id` | string | `5d2e8c41-7b3a-4f10-8e6d-9a1b2c3d4e5f` |
+| `segment_id` | string | `8a7b6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d` |
+| `provider_connection_id` | string | `3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f` |
+| `marketing_discount_id` | string | `1e2d3c4b-5a69-4788-9a0b-c1d2e3f4a5b6` |
+| `timezone` | string | `Europe/Berlin` |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `cmp-spring-voucher-2027-en-1` |
 
 - Leave out `marketing_discount_id` when the user wants no coupon. Without it, subscribers without a customer account can also receive the campaign.
 - After the user approves the preview, send the same payload with `"dry_run": false`.
 
 ### Point a draft at another segment
 
-```json
-{
-  "id": "0f8b1f2e-5c1a-4d7e-9a3b-2c4d5e6f7a81",
-  "segment_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
-  "expected_version": "2027-03-02T10:15:00+00:00",
-  "dry_run": true,
-  "idempotency_key": "cmp-spring-voucher-2027-en-segment-2"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `0f8b1f2e-5c1a-4d7e-9a3b-2c4d5e6f7a81` |
+| `segment_id` | string | `2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e` |
+| `expected_version` | string | `2027-03-02T10:15:00+00:00` |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `cmp-spring-voucher-2027-en-segment-2` |
 
 ## 15. Errors
 

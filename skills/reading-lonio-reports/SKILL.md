@@ -62,9 +62,12 @@ Related reads in other skills: single orders with `Lonio:insights_orders_read` (
 1. Pick `report`: `invoices` for what was invoiced, `orders` for what was ordered. When the user says revenue or turnover, use `invoices` and say so.
 2. Call `Lonio:reports_sales_read`:
 
-```json
-{ "report": "invoices", "start": "2026-11-01", "end": "2026-11-30", "per_page": 31 }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `invoices` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
+| `per_page` | number | `31` |
 
 3. If `meta.last_page` is more than 1, fetch the other pages with `page`.
 4. Add up the days: count, items, discount, shipping, deposit, subtotal, tax, total.
@@ -90,9 +93,11 @@ The range may cover at most 366 days. Use `per_page` 100 and four pages, or spli
 1. Confirm which statement and which period. Each call is logged in the accounting audit log.
 2. Call `Lonio:reports_accounting_read`:
 
-```json
-{ "report": "income_statement", "date_start": "2026-01-01", "date_end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `income_statement` |
+| `date_start` | string | `2026-01-01` |
+| `date_end` | string | `2026-11-30` |
 
 3. Always send dates or a `period_id`. There is no tool that lists accounting periods: use a `period_id` only when the user gives one.
 4. Present the statement as it comes: sections, totals and the `metadata` warnings. Do not restate it as advice.
@@ -102,9 +107,12 @@ The range may cover at most 366 days. Use `per_page` 100 and four pages, or spli
 1. Pick `report`. Use the store's time zone in `timezone` when the user knows it, for example `Europe/Vienna`.
 2. Call `Lonio:reports_reservation_read`:
 
-```json
-{ "report": "occupancy", "start": "2026-11-01", "end": "2026-11-30", "timezone": "Europe/Vienna" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `occupancy` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
+| `timezone` | string | `Europe/Vienna` |
 
 3. Present rates with the caveats in [reservation-report.md](references/reservation-report.md): occupancy counts bookings of every status, and overlapping bookings can push a rate over 100 %.
 

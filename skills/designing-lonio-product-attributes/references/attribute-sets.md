@@ -25,18 +25,24 @@
 
 `Lonio:catalog_attribute_set_read` returns the structure in this shape:
 
-```json
-{
-  "groups": [
-    { "id": 7, "key": "7", "name": "General", "position": 0 },
-    { "id": 8, "key": "8", "name": "Details", "position": 1 }
-  ],
-  "attributes": [
-    { "attribute_id": 1, "code": "name", "group_key": "7", "position": 0 },
-    { "attribute_id": 41, "code": "fabric", "group_key": "8", "position": 1 }
-  ]
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `groups` | array of objects | 2 items, in the `groups[]` table |
+| `attributes` | array of objects | 2 items, in the `attributes[]` table |
+
+`groups[]`, one row per item:
+
+| `id` (number) | `key` (string) | `name` (string) | `position` (number) |
+|---|---|---|---|
+| `7` | `7` | `General` | `0` |
+| `8` | `8` | `Details` | `1` |
+
+`attributes[]`, one row per item:
+
+| `attribute_id` (number) | `code` (string) | `group_key` (string) | `position` (number) |
+|---|---|---|---|
+| `1` | `name` | `7` | `0` |
+| `41` | `fabric` | `8` | `1` |
 
 - `groups[].key` is any text that the attributes use to point at their group. The read uses the group ID as text.
 - `attributes[].group_key` names the group of that attribute.
@@ -172,80 +178,94 @@ The sets below are shortened. A real set usually holds many more attributes, and
 
 The read of set 3 returned the groups and attributes shown in section 2. Attribute 52 (`weight-grams`) goes into "Details":
 
-```json
-{
-  "id": "3",
-  "groups": [
-    { "id": 7, "key": "7", "name": "General", "position": 0 },
-    { "id": 8, "key": "8", "name": "Details", "position": 1 }
-  ],
-  "attributes": [
-    { "attribute_id": 1, "group_key": "7", "position": 0 },
-    { "attribute_id": 41, "group_key": "8", "position": 1 },
-    { "attribute_id": 52, "group_key": "8", "position": 2 }
-  ],
-  "dry_run": true,
-  "idempotency_key": "set-3-add-weight-grams"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `3` |
+| `groups` | array of objects | 2 items, in the `groups[]` table |
+| `attributes` | array of objects | 3 items, in the `attributes[]` table |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `set-3-add-weight-grams` |
+
+`groups[]`, one row per item:
+
+| `id` (number) | `key` (string) | `name` (string) | `position` (number) |
+|---|---|---|---|
+| `7` | `7` | `General` | `0` |
+| `8` | `8` | `Details` | `1` |
+
+`attributes[]`, one row per item:
+
+| `attribute_id` (number) | `group_key` (string) | `position` (number) |
+|---|---|---|
+| `1` | `7` | `0` |
+| `41` | `8` | `1` |
+| `52` | `8` | `2` |
 
 ### Reorder groups
 
 "Details" moves above "General". The attributes are sent unchanged:
 
-```json
-{
-  "id": "3",
-  "groups": [
-    { "id": 8, "key": "8", "name": "Details", "position": 0 },
-    { "id": 7, "key": "7", "name": "General", "position": 1 }
-  ],
-  "attributes": [
-    { "attribute_id": 1, "group_key": "7", "position": 0 },
-    { "attribute_id": 41, "group_key": "8", "position": 1 },
-    { "attribute_id": 52, "group_key": "8", "position": 2 }
-  ],
-  "idempotency_key": "set-3-reorder-groups"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `3` |
+| `groups` | array of objects | 2 items, in the `groups[]` table |
+| `attributes` | array of objects | 3 items, in the `attributes[]` table |
+| `idempotency_key` | string | `set-3-reorder-groups` |
+
+`groups[]`, one row per item:
+
+| `id` (number) | `key` (string) | `name` (string) | `position` (number) |
+|---|---|---|---|
+| `8` | `8` | `Details` | `0` |
+| `7` | `7` | `General` | `1` |
+
+`attributes[]`, one row per item:
+
+| `attribute_id` (number) | `group_key` (string) | `position` (number) |
+|---|---|---|
+| `1` | `7` | `0` |
+| `41` | `8` | `1` |
+| `52` | `8` | `2` |
 
 ### Add a new group and move an attribute into it
 
-```json
-{
-  "id": "3",
-  "groups": [
-    { "id": 7, "key": "7", "name": "General", "position": 0 },
-    { "id": 8, "key": "8", "name": "Details", "position": 1 },
-    { "key": "new-care", "name": "Care", "position": 2 }
-  ],
-  "attributes": [
-    { "attribute_id": 1, "group_key": "7", "position": 0 },
-    { "attribute_id": 41, "group_key": "new-care", "position": 1 },
-    { "attribute_id": 52, "group_key": "8", "position": 2 }
-  ],
-  "dry_run": true,
-  "idempotency_key": "set-3-add-care-group"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `3` |
+| `groups` | array of objects | 3 items, in the `groups[]` table |
+| `attributes` | array of objects | 3 items, in the `attributes[]` table |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `set-3-add-care-group` |
+
+`groups[]`, one row per item:
+
+| `id` (number) | `key` (string) | `name` (string) | `position` (number) |
+|---|---|---|---|
+| `7` | `7` | `General` | `0` |
+| `8` | `8` | `Details` | `1` |
+| (absent) | `new-care` | `Care` | `2` |
+
+`attributes[]`, one row per item:
+
+| `attribute_id` (number) | `group_key` (string) | `position` (number) |
+|---|---|---|
+| `1` | `7` | `0` |
+| `41` | `new-care` | `1` |
+| `52` | `8` | `2` |
 
 ### Rename a set only
 
-```json
-{
-  "id": "3",
-  "name": "Clothing and textiles",
-  "idempotency_key": "set-3-rename"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `3` |
+| `name` | string | `Clothing and textiles` |
+| `idempotency_key` | string | `set-3-rename` |
 
 ### Create a set
 
-```json
-{
-  "code": "clothing",
-  "name": "Clothing",
-  "dry_run": true,
-  "idempotency_key": "create-set-clothing"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `clothing` |
+| `name` | string | `Clothing` |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `create-set-clothing` |

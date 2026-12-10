@@ -20,9 +20,10 @@
 
 A failed call returns a tool error whose text is JSON:
 
-```json
-{ "code": "not_found", "message": "Resource not found." }
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `not_found` |
+| `message` | string | `Resource not found.` |
 
 - `code` is a fixed machine code. Decide what to do from it.
 - `message` is safe text for people. Pass its meaning on to the user in their language.
@@ -33,17 +34,13 @@ A failed call returns a tool error whose text is JSON:
 
 The payload broke a rule. Nothing was saved.
 
-```json
-{
-  "code": "validation_failed",
-  "message": "The given data was invalid.",
-  "errors": {
-    "title": ["The title field is required."],
-    "attributes.0.values.1.value": ["The value field must be a string."],
-    "color": ["This tool does not take this field."]
-  }
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `validation_failed` |
+| `message` | string | `The given data was invalid.` |
+| `errors.title` | array of string | `The title field is required.` |
+| `errors["attributes.0.values.1.value"]` | array of string | `The value field must be a string.` |
+| `errors.color` | array of string | `This tool does not take this field.` |
 
 - `errors` maps each field path to a list of messages. Paths use dots, and list positions count from 0.
 - Messages come from the store's own rules.
@@ -121,13 +118,11 @@ What to do: tell the user it stays a dashboard task.
 
 ## internal_error
 
-```json
-{
-  "code": "internal_error",
-  "message": "An unexpected error occurred while processing the request.",
-  "correlation_id": "<id>"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `internal_error` |
+| `message` | string | `An unexpected error occurred while processing the request.` |
+| `correlation_id` | string | `<id>` |
 
 - Something failed unexpectedly. For a change, nothing was saved.
 - What to do: retry once, with the same `idempotency_key` for a change. If it fails again, stop and give the user the `correlation_id` so they can report it to Lonio.

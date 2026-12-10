@@ -165,38 +165,30 @@ Same fields as create, all optional, plus `id` (required) and `expected_version`
 
 English-speaking subscribers tagged `vip` who have a customer account.
 
-```json
-{
-  "name": "English VIP customers",
-  "slug": "english-vip-customers",
-  "description": "English-speaking subscribers with the vip tag and a customer account",
-  "audience_id": "5d2e8c41-7b3a-4f10-8e6d-9a1b2c3d4e5f",
-  "status": true,
-  "filters": {
-    "locales": ["en", "en_GB", "en_US"],
-    "tags": ["vip"],
-    "has_user": true
-  },
-  "dry_run": true,
-  "idempotency_key": "seg-english-vip-1"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `name` | string | `English VIP customers` |
+| `slug` | string | `english-vip-customers` |
+| `description` | string | `English-speaking subscribers with the vip tag and a customer account` |
+| `audience_id` | string | `5d2e8c41-7b3a-4f10-8e6d-9a1b2c3d4e5f` |
+| `status` | boolean | `true` |
+| `filters.locales` | array of string | `en`, `en_GB`, `en_US` |
+| `filters.tags` | array of string | `vip` |
+| `filters.has_user` | boolean | `true` |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `seg-english-vip-1` |
 
 ### Replace the rules of an unused segment
 
 The current rules were `locales` `["en"]` and `tags` `["vip"]`. The user wants to add `en_GB` and keep the tag. Send both rules.
 
-```json
-{
-  "id": "8a7b6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d",
-  "filters": {
-    "locales": ["en", "en_GB"],
-    "tags": ["vip"]
-  },
-  "expected_version": "2027-03-01T08:00:00+00:00",
-  "idempotency_key": "seg-english-vip-locales-2"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `8a7b6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d` |
+| `filters.locales` | array of string | `en`, `en_GB` |
+| `filters.tags` | array of string | `vip` |
+| `expected_version` | string | `2027-03-01T08:00:00+00:00` |
+| `idempotency_key` | string | `seg-english-vip-locales-2` |
 
 ## 12. Errors
 

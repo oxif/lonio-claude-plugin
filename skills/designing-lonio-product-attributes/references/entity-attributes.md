@@ -155,46 +155,52 @@ Locale codes are placeholders; use the store's codes.
 
 ### Create a category attribute with a text per language
 
-```json
-{
-  "code": "banner_text",
-  "name": "Banner text",
-  "backend_type": "text",
-  "is_multi_locale": true,
-  "labels": [
-    { "locale": "en_US", "value": "Banner text" },
-    { "locale": "de_AT", "value": "Bannertext" }
-  ],
-  "dry_run": true,
-  "idempotency_key": "create-category-attribute-banner-text"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `banner_text` |
+| `name` | string | `Banner text` |
+| `backend_type` | string | `text` |
+| `is_multi_locale` | boolean | `true` |
+| `labels` | array of objects | 2 items, in the `labels[]` table |
+| `dry_run` | boolean | `true` |
+| `idempotency_key` | string | `create-category-attribute-banner-text` |
+
+`labels[]`, one row per item:
+
+| `locale` (string) | `value` (string) |
+|---|---|
+| `en_US` | `Banner text` |
+| `de_AT` | `Bannertext` |
 
 ### Create a brand yes/no field
 
-```json
-{
-  "code": "is_local_maker",
-  "name": "Local maker",
-  "backend_type": "boolean",
-  "labels": [
-    { "locale": "en_US", "value": "Local maker" }
-  ],
-  "idempotency_key": "create-brand-attribute-local-maker"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `code` | string | `is_local_maker` |
+| `name` | string | `Local maker` |
+| `backend_type` | string | `boolean` |
+| `labels` | array of objects | one item, in the `labels[]` table |
+| `idempotency_key` | string | `create-brand-attribute-local-maker` |
+
+`labels[]`, one row per item:
+
+| `locale` (string) | `value` (string) |
+|---|---|
+| `en_US` | `Local maker` |
 
 ### Rename the labels of a collection attribute
 
 The labels list replaces the current one, so send every language that should keep a label:
 
-```json
-{
-  "id": "12",
-  "labels": [
-    { "locale": "en_US", "value": "Season" },
-    { "locale": "de_AT", "value": "Saison" }
-  ],
-  "idempotency_key": "update-collection-attribute-12-labels"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `12` |
+| `labels` | array of objects | 2 items, in the `labels[]` table |
+| `idempotency_key` | string | `update-collection-attribute-12-labels` |
+
+`labels[]`, one row per item:
+
+| `locale` (string) | `value` (string) |
+|---|---|
+| `en_US` | `Season` |
+| `de_AT` | `Saison` |
