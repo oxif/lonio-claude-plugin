@@ -49,7 +49,7 @@ When a task spans areas, use each area's skill for its part.
 | Name | Kind | What it does |
 |---|---|---|
 | `Lonio:settings_reference_read` | read tool | Lists reference data that other tools take IDs from. Off until an admin switches it on. |
-| `lonio://catalog/product/attribute-sets/schema` | resource | The store's product schema: attribute sets, attribute codes, types, options, locales, units and visibility options. |
+| "Product attribute schema" | resource | The store's product schema: attribute sets, attribute codes, types, options, locales, units and visibility options. |
 | `content_authoring` | prompt | A short guided workflow for creating or updating content and catalog records. |
 
 Full reference: [settings-reference-read.md](references/settings-reference-read.md) and [schema-resource-and-prompt.md](references/schema-resource-and-prompt.md).
@@ -58,7 +58,7 @@ Full reference: [settings-reference-read.md](references/settings-reference-read.
 
 1. Read before you write. Find the record, check its current values, then change it.
 2. Never guess an ID. When several records match the user's words, show them and ask which one is meant.
-3. Confirm with the user before any public, irreversible or bulk change. Public means it shows on the storefront, the till or a sales channel. Bulk means more than a few records. A request that names the exact change ("Publish the page Summer Menu", "Switch on the Black Friday discount") already is that confirmation: do it, then report. Ask first when you would go beyond the request: more records than named, a side effect the user did not mention (for example a newsletter automation, a URL change, a menu losing items), a value you had to assume, or any delete.
+3. Confirm with the user before any public, irreversible or bulk change. Public means it shows on the storefront, the till or a sales channel. Bulk means more than a few records. A request that names the exact change ("Publish the page Summer Menu", "Switch on the Black Friday discount") already is that confirmation: do it, then report. Ask first when you would go beyond the request: more records than named, a side effect the user did not mention (for example a newsletter automation, a slug change, a menu losing items), a value you had to assume, or any delete.
 4. One change per call. Report each result: the record, what changed and the `revision_no`.
 5. Send `expected_version` (the record's `updated_at` from your last read) on every update, delete and restore that takes it.
 6. Send a new `idempotency_key` (for example a UUID) on every write and action that takes one.
@@ -90,7 +90,7 @@ Follow these steps for every create or update.
    - "Fields that are not sent keep their values": send only the fields to change.
    - A list field (menu items, relations, conditions, addresses, variants, units) replaces the whole list when sent. Send every entry to keep.
 3. Send only the fields the tool declares. A write tool rejects any other field with `validation_failed` and the message "This tool does not take this field." Reads return locale IDs as numbers (`[1]`); write tools take them as strings (`["1"]`).
-   - Localized texts (products, categories, brands, collections, blog, attribute labels) take language codes such as `en_GB`. Only the resource `lonio://catalog/product/attribute-sets/schema` lists them; no tool does. If you cannot read that resource, ask the user for the codes and the main language. Never guess one: a wrong code passes `dry_run` and fails the real write.
+   - Localized texts (products, categories, brands, collections, blog, attribute labels) take language codes such as `en_GB`. Only the resource "Product attribute schema" lists them; no tool does. If you cannot read that resource, ask the user for the codes and the main language. Never guess one: a wrong code passes `dry_run` and fails the real write.
 4. Preview with `dry_run: true` when the change publishes something, touches prices or many records, or may surprise the user. Show the preview. Nothing is saved.
 5. Ask the user to confirm when ground rule 3 applies.
 6. Send the real call with a new `idempotency_key` and the `expected_version`.

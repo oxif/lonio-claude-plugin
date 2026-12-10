@@ -15,7 +15,7 @@
 
 ## 1. What an automation is
 
-- An automation links a store event (a new order, a new product, a published blog post and so on) to a campaign.
+- An automation ties a store event (a new order, a new product, a published blog post and so on) to a campaign.
 - Each time the event happens and the automation is switched on, Lonio sends that campaign's message.
 - Automations can only be read here. Creating them, switching them on or off, and changing their conditions or delay happen in the dashboard.
 
@@ -40,10 +40,10 @@
 ## 3. What an automation sends, and to whom
 
 - It sends the campaign named in its `campaign_id`.
-- Template: a switched-on template linked to the automation itself comes first, then a switched-on template of the campaign. The template's channel must match. The same locale order as for campaigns applies.
+- Template: a switched-on template attached to the automation itself comes first, then a switched-on template of the campaign. The template's channel must match. The same locale order as for campaigns applies.
 - Recipients: the same steps as for a campaign (subscribed status, audience, segment rules, channel address, channel preference, suppressions), narrowed to the person in the event where the event names one.
 - Timing: after `delay_seconds` seconds, or at once when it is 0.
-- Coupons: if the campaign links a coupon discount, each recipient gets a new single-use code. A recipient without a customer account gets no message; that message is recorded as failed.
+- Coupons: if the campaign has a coupon discount, each recipient gets a new single-use code. A recipient without a customer account gets no message; that message is recorded as failed.
 - Only the automation's own switch (`status`) decides whether it sends. The campaign's status does not stop it.
 - An automation may also have conditions set in the dashboard that limit which events count. They are not shown here.
 - Nothing is sent, and the event is only recorded, when the automation has no campaign, no usable template, an email template without subject or body, or no eligible recipient.
@@ -132,7 +132,7 @@ Counts and rates only. Recipients, addresses and provider messages are never inc
 
 | Part | Fields | Meaning |
 |---|---|---|
-| `campaign` | `id`, `name`, `code`, `type`, `channel`, `status`, `audience`, `segment`, `provider_connection`, `events_count`, `templates_count`, `launched_at`, `completed_at` | `audience` and `segment` give `id`, `name`, `slug`. `provider_connection` gives `id`, `name`, `driver`, `channel`. Each can be `null`. `events_count` counts its automations. Dates are `YYYY-MM-DD HH:MM:SS`. `backend` and `analytics_url` are technical; do not show them |
+| `campaign` | `id`, `name`, `code`, `type`, `channel`, `status`, `audience`, `segment`, `provider_connection`, `events_count`, `templates_count`, `launched_at`, `completed_at` | `audience` and `segment` give `id`, `name`, `slug`. `provider_connection` gives `id`, `name`, `driver`, `channel`. Each can be `null`. `events_count` counts its automations. Dates are `YYYY-MM-DD HH:MM:SS`. `backend` and other unlisted fields are technical; do not show them |
 | `deliveries` | `total`, `recipients_total`, `pending`, `queued`, `processing`, `sent`, `delivered`, `failed`, `cancelled` | Messages of this campaign by current status |
 | `feedback` | `queued`, `sent`, `delivered`, `opened`, `clicked`, `bounced`, `complained`, `unsubscribed`, `failed` | Number of reports the provider sent back, per kind |
 | `rates` | `sent_rate`, `delivery_rate`, `failure_rate`, `open_rate`, `click_rate`, `unsubscribe_rate`, `complaint_rate` | Percent, 0 to 100 or more, rounded to 2 decimals |

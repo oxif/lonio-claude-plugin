@@ -35,7 +35,7 @@ When someone launches a campaign in the dashboard, Lonio picks recipients in thi
 4. The subscriber has an address for the campaign's channel: email address for `email`, phone for `sms`, WhatsApp number for `whatsapp`, Telegram chat for `telegram`.
 5. The subscriber has not switched that channel off in their own preferences.
 6. The address is not suppressed for that channel. Bounces, complaints and unsubscribes reported by the email provider create suppressions. Staff can add suppressions in the dashboard.
-7. If the campaign hands out a coupon, only subscribers linked to a customer account receive it.
+7. If the campaign hands out a coupon, only subscribers with a customer account receive it.
 
 - If the campaign's audience differs from the segment's audience, the segment's audience is ignored.
 - Automations use the same steps, and also narrow to the person the store event is about. See the automations reference.
@@ -49,8 +49,8 @@ All rules are optional. Rules combine with AND: a subscriber must pass every rul
 | `locales` | array of strings | Their saved locale is one of these values, compared exactly. Subscribers without a saved locale never pass |
 | `sources` | array of strings | Their `source` is one of these values. Storefront sign-ups have `newsletter`. Other values come from imports or the dashboard |
 | `tags` | array of strings | They carry every listed tag. This is "all of", not "any of" |
-| `email_domain` | string | Their email address ends with `@` and this domain. A leading `@` is ignored. `example.com` does not match `shop.example.com` |
-| `has_user` | boolean | `true`: they are linked to a customer account. `false`: they are not. Leave the key out to allow both |
+| `email_domain` | string | Their email address ends with `@` and this domain. A leading `@` is ignored. A domain does not match its subdomains |
+| `has_user` | boolean | `true`: they have a customer account. `false`: they have none. Leave the key out to allow both |
 | `channels` | array of strings | This rule does not look at subscribers. The campaign's channel must be in the list, otherwise the segment matches nobody |
 
 - An empty list or an empty string counts as "no rule".

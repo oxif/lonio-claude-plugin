@@ -196,7 +196,7 @@ Each update tool's description says which style it uses.
 ```
 
 - Keep `id`. `Lonio:revision_restore_deleted` takes it to recreate the record with a new ID. History of the old ID can no longer be listed.
-- A delete removes the record from the storefront and search at once. Links from other records (menu items, product assignments) are not recreated by a later restore.
+- A delete removes the record from the storefront and search at once. References from other records (menu items, product assignments) are not recreated by a later restore.
 - A delete can be refused by the store's rules with `validation_failed` or a business code. Explain the message.
 - Products have no delete tool.
 

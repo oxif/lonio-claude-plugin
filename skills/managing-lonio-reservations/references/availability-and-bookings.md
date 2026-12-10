@@ -47,7 +47,7 @@ A time is taken on a resource when any of these overlaps it:
 - a `draft` booking whose hold has not expired;
 - a `scheduled` maintenance window;
 - a `scheduled` blackout that blocks staff bookings. Blackouts made through Claude block only online bookings by guests, so they do not take time in this view. See the blackouts reference;
-- any of the above on a linked resource: a container that holds this resource, or a member that this resource holds.
+- any of the above on a related resource: a container that holds this resource, or a member that this resource holds.
 
 Bookings in `inquiry_received`, `offer_sent`, `cancelled`, `completed` and `no_show` do not hold time.
 
@@ -75,7 +75,7 @@ Leave `mode` out.
 
 Which resources are returned: active resources of the given resource or group whose `capacity` and `max_party_size` fit `party_size`, and whose minimum and maximum duration allow `duration_minutes`. Others are left out of the list entirely. An empty `resources` list therefore means "nothing fits", not "fully booked". This check uses the normal capacity, not the capacity on request, although bookings by staff and Claude may use the capacity on request.
 
-Slots: starting at `start_at`, one candidate every `slot_interval_minutes` of the resource, each `duration_minutes` long. A slot is listed when nothing holds the resource or a linked resource in that time. Window mode also lists slots in the past; check the time.
+Slots: starting at `start_at`, one candidate every `slot_interval_minutes` of the resource, each `duration_minutes` long. A slot is listed when nothing holds the resource or a related resource in that time. Window mode also lists slots in the past; check the time.
 
 Output:
 
@@ -99,7 +99,7 @@ resources[]:
   - booking: `type: "event"`, `impact: "occupied"`, `start_at`, `end_at`, `status`, `reference` (the booking number only);
   - blackout (only those that block staff bookings): `type: "blackout"`, `impact: "commercial_block"`, `start_at`, `end_at`, `status`, `title`, `blocks_public`, `blocks_admin`;
   - maintenance: `type: "maintenance"`, `impact: "out_of_service"`, same fields as a blackout.
-  Holds on linked resources remove slots but are not listed in `blocks`.
+  Holds on related resources remove slots but are not listed in `blocks`.
 - `slots[]`: `start_at`, `end_at`, `duration_minutes`.
 
 ### Service mode
@@ -118,7 +118,7 @@ Send `mode: "service"`. Only for service-day venues.
 
 Which resources are returned: active resources whose capacity (including the capacity on request) and `max_party_size` fit `party_size`. When you do not name a `resource_id`, resources whose `min_party_size` is above the party are left out too.
 
-Slots: one every `slot_interval_minutes` from the opening time. Each slot runs until the closing time, because a service-day booking holds the resource for the rest of the service period. Slots that start before now are left out. A slot is listed only if nothing holds the resource or a linked resource from its start until closing, so one later booking removes every earlier slot that evening.
+Slots: one every `slot_interval_minutes` from the opening time. Each slot runs until the closing time, because a service-day booking holds the resource for the rest of the service period. Slots that start before now are left out. A slot is listed only if nothing holds the resource or a related resource from its start until closing, so one later booking removes every earlier slot that evening.
 
 Output:
 
@@ -326,7 +326,7 @@ Checks, in this order:
 5. Without support resources: `party_size` is not above the capacity (staff may use the capacity on request) or `max_party_size`.
 6. A table has a `party_size`.
 7. With support resources: the sum of capacities covers `party_size`.
-8. Nothing holds the resource or a linked resource in that time.
+8. Nothing holds the resource or a related resource in that time.
 9. Each support resource passes steps 2, 4 and 8.
 
 `min_party_size` and `online_bookable` are not checked for bookings made here.
@@ -413,7 +413,7 @@ Example, moving a draft 30 minutes later:
 
 | Code and message | Cause | What to do |
 |---|---|---|
-| `validation_failed`, `resource_id`: "Selected slot is no longer available." | Something holds the resource or a linked resource | Check availability again and offer other slots. |
+| `validation_failed`, `resource_id`: "Selected slot is no longer available." | Something holds the resource or a related resource | Check availability again and offer other slots. |
 | `validation_failed`, `resource_id`: "Selected resource is not available for booking." | The resource is draft or inactive | Pick an active resource, or ask the user whether to activate it. |
 | `validation_failed`, `resource_id`: "Selected resource is out of service." | The room is `out_of_service` | Offer another room; check maintenance windows. |
 | `validation_failed`, `duration_minutes`: shorter or longer than allowed | `end_at` minus `start_at` is outside the resource's limits | Adjust the end. |

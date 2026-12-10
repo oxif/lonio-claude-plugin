@@ -97,7 +97,7 @@ Without the feature, the tool is not offered even when its switch is on.
 
 ## Access tokens
 
-Some setups connect to the store's own address with an access token instead of signing in. A store admin creates the token in the dashboard for a user.
+Some setups connect to the store's own server with an access token instead of signing in. A store admin creates the token in the dashboard for a user.
 
 - A token carries the areas it may use. By default a new token can only read.
 - Ordinary dashboard login tokens are refused. A token must be made for AI access.

@@ -78,7 +78,7 @@ How products refer to options:
 ## 4. Labels and locales
 
 - `labels` is a list of `{ "locale": "<code>", "value": "<text>" }`: the attribute's name in each store language.
-- `locale` must be a locale of the store. The list of store locale codes is in the `locales` field of the resource `lonio://catalog/product/attribute-sets/schema`.
+- `locale` must be a locale of the store. The list of store locale codes is in the `locales` field of the resource "Product attribute schema".
 - Lonio accepts small spelling differences and stores the store's own code: case is ignored, `-` counts as `_` (`de-at` becomes `de_AT`), and a bare language (`de`) is accepted when the store has exactly one locale for that language.
 - Each locale may appear only once in a list. An unknown locale fails with `validation_failed`.
 - Option labels follow the same rules.

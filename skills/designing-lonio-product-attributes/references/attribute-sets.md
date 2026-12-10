@@ -16,8 +16,8 @@
 ## 1. What an attribute set is
 
 - An attribute set is a template that decides which product attributes a product has. Every product belongs to exactly one set (`attribute_set_id` on the product).
-- A set has groups (named sections) and attribute links. Each link puts one product attribute into one group at a position.
-- A product sees, accepts and shows only the attributes linked in its set.
+- A set has groups (named sections) and attribute assignments. Each assignment puts one product attribute into one group at a position.
+- A product sees, accepts and shows only the attributes assigned to its set.
 - The default set has the code `default`. New sets start as a copy of it.
 - Products are put into a set with `Lonio:catalog_product_create` or `Lonio:catalog_product_update` (skill `managing-lonio-catalog`), not with these tools.
 
@@ -61,7 +61,7 @@ List output: `{ "data": [ { "id", "code", "name", "updated_at" } ], "meta": { "t
 
 Single output: `id`, `code`, `name`, `updated_at`, plus `groups` (`id`, `key`, `name`, `position`, sorted by position) and `attributes` (`attribute_id`, `code`, `group_key`, `position`, sorted by position).
 
-To see which linked attributes are system attributes, list product attributes with `filters: { "is_system": true }`.
+To see which assigned attributes are system attributes, list product attributes with `filters: { "is_system": true }`.
 
 Errors: `not_found`, `forbidden`.
 
@@ -81,7 +81,7 @@ Inputs:
 What is copied:
 
 - every group of the default set, with the same name and position;
-- every attribute link of the default set, in the matching new group and at the same position.
+- every attribute assignment of the default set, in the matching new group and at the same position.
 
 The copy is made once. Later changes to the default set do not reach the new set.
 
@@ -113,10 +113,10 @@ Rules:
 
 What happens when `groups` and `attributes` are sent, in this order:
 
-1. All attribute links of the set are removed.
+1. All attribute assignments of the set are removed.
 2. Each group in the list is handled in order: a group with `id` gets the sent name and position; a group without `id` is created.
 3. Every group of the set that is not in the list is deleted.
-4. Each attribute in the list is linked to the group whose `key` equals its `group_key`. An attribute whose `group_key` matches no group in the list is left out of the set without an error.
+4. Each attribute in the list is assigned to the group whose `key` equals its `group_key`. An attribute whose `group_key` matches no group in the list is left out of the set without an error.
 
 Consequences:
 
@@ -124,7 +124,7 @@ Consequences:
 - An attribute left out leaves the set.
 - Empty `groups` and `attributes` lists remove every group and every attribute from the set.
 - Give each group a unique key. When two groups share a key, attributes go to the later one.
-- Do not list the same attribute twice; it would be linked twice.
+- Do not list the same attribute twice; it would be assigned twice.
 - Group names must stay unique while the groups are handled in list order. Swapping the names of two existing groups in one call, or creating a new group with the name of a group that is being removed, fails with `internal_error` and saves nothing. Use a temporary name in a first call, or keep the existing group's `id` instead of creating a new one.
 
 Output: `{ "ok": true, "id", "revision_no" }`. A `dry_run` returns `would_write` (the validated payload) and `changed` (differences in `code` and `name`).
@@ -161,12 +161,12 @@ Concurrency: the set's `updated_at` changes only when its code or name changes. 
 - Writes return a `revision_no`, but attribute sets are not covered by `Lonio:revision_list` or `Lonio:revision_restore`.
 - Before a structure change, keep the full read output. To undo, send the saved `groups` and `attributes` back (without the attribute `code` fields).
 - A group that was deleted cannot come back with its old `id`. Send it again without `id`, under a new key, and point its attributes at that key.
-- Stored product values of removed attributes return when the attributes are linked again.
+- Stored product values of removed attributes return when the attributes are assigned again.
 - A set cannot be deleted through Claude. Deleting one is done in the Lonio dashboard.
 
 ## 10. Verified examples
 
-The sets below are shortened. A real set usually links many more attributes, and every one of them must be in the `attributes` list, or it leaves the set.
+The sets below are shortened. A real set usually holds many more attributes, and every one of them must be in the `attributes` list, or it leaves the set.
 
 ### Add an attribute to a set
 

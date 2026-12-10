@@ -2,7 +2,7 @@
 
 The catalog skills (`managing-lonio-catalog` and `designing-lonio-product-attributes`) cover these in depth. This page says what they are and when to use them.
 
-## Resource: lonio://catalog/product/attribute-sets/schema
+## Resource: Product attribute schema
 
 - Read-only JSON. Changes nothing.
 - On until a store admin switches it off. Needs the user's permission to view attribute sets.
