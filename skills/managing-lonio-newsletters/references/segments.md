@@ -50,7 +50,7 @@ All rules are optional. Rules combine with AND: a subscriber must pass every rul
 | `sources` | array of strings | Their `source` is one of these values. Storefront sign-ups have `newsletter`. Other values come from imports or the dashboard |
 | `tags` | array of strings | They carry every listed tag. This is "all of", not "any of" |
 | `email_domain` | string | Their email address ends with `@` and this domain. A leading `@` is ignored. A domain does not match its subdomains |
-| `has_user` | boolean | `true`: they have a customer account. `false`: they are not. Leave the key out to allow both |
+| `has_user` | boolean | `true`: they have a customer account. `false`: they have none. Leave the key out to allow both |
 | `channels` | array of strings | This rule does not look at subscribers. The campaign's channel must be in the list, otherwise the segment matches nobody |
 
 - An empty list or an empty string counts as "no rule".

@@ -33,7 +33,7 @@
 - Lonio checks only that `content` is text. It sets no length limit and does not check HTML for any channel.
 - Draft a non-email template only when the user asks for it, and tell them it cannot be sent at the moment.
 - For email, Lonio sends `content` exactly as saved, after filling in the placeholders. Nothing is cleaned or rewritten.
-- Write simple HTML with inline styles. Give every image and button its full secure location, never a relative one.
+- Write simple HTML with inline styles. Give every image and clickable element its full secure location, never a relative one.
 - Lonio adds no unsubscribe option and no unsubscribe header to campaign emails, and no placeholder produces one. Ask the user how recipients can unsubscribe and put that in the content.
 
 ## 3. Placeholders
@@ -221,7 +221,7 @@ This template belongs to a draft campaign that hands out a coupon, so every reci
   "locale": "en",
   "subject": "Your spring voucher is here",
   "preview_text": "10% off your next order until 30 April",
-  "content": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222;padding:24px;\"><p>10% off your next order until 30 April.</p><p>Hello {{ customer.first_name }},</p><p>Thank you for shopping with us. Here is your personal code:</p><p style=\"font-size:22px;font-weight:bold;letter-spacing:1px;\">{{ coupon.code }}</p><p>The code works once, with your customer account.</p><p>Visit our shop for the whole spring range.</p><p style=\"font-size:12px;color:#666666;\">You receive this email because you subscribed to our newsletter. To unsubscribe, reply to this email with the word STOP.</p></td></tr></table>",
+  "content": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222;padding:24px;\"><p>10% off your next order until 30 April.</p><p>Hello {{ customer.first_name }},</p><p>Thank you for shopping with us. Here is your personal code:</p><p style=\"font-size:22px;font-weight:bold;letter-spacing:1px;\">{{ coupon.code }}</p><p>The code works once, with your customer account.</p><p>Visit our shop for the whole spring range.</p><p style=\"font-size:12px;color:#666666;\">You receive this email because you subscribed to our newsletter. To unsubscribe, (the way the user gives you).</p></td></tr></table>",
   "campaign_id": "0f8b1f2e-5c1a-4d7e-9a3b-2c4d5e6f7a81",
   "dry_run": true,
   "idempotency_key": "tpl-spring-voucher-2027-en-1"
