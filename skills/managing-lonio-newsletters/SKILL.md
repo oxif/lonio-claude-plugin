@@ -110,7 +110,7 @@ A campaign sends one template to all its recipients. The recipient's language do
 1. `Lonio:marketing_discount_read` with `filters` `family` `cart`, `trigger_type` `coupon`, `status` `true`. Check `starts_at` and `ends_at` against the planned send date.
 2. Explain the effect before saving:
    - each recipient gets a new single-use code when the message is sent;
-   - the code is linked to the recipient's customer account and expires when the discount ends;
+   - the code is tied to the recipient's customer account and expires when the discount ends;
    - subscribers without a customer account do not receive the campaign at all.
 3. Set `marketing_discount_id` on create, or on a draft with `Lonio:marketing_newsletter_campaign_update`. Send `null` to remove it.
 4. Make sure the template shows `{{ coupon.code }}`.
@@ -156,10 +156,10 @@ Run this before creating or changing products, changing stock, or creating or sa
 ## Gotchas
 
 - A placeholder that is unknown or empty stays in the message exactly as typed. Check every placeholder against the list in the templates reference.
-- `{{ store.name }}`, `{{ subscriber.first_name }}` and `{{ campaign.title }}` are not filled in, even if existing templates use them. `{{ app.name }}` and `{{ app.url }}` come from the server and may not be the store's own name and address. Write the store name and links as plain text.
+- `{{ store.name }}`, `{{ subscriber.first_name }}` and `{{ campaign.title }}` are not filled in, even if existing templates use them. `{{ app.name }}` comes from the server and may not be the store's own name. Write the store name as plain text.
 - `preview_text` is saved but not added to the email. Put a preview sentence at the start of `content` too.
-- The plain-text copy of an email loses link addresses. Write important addresses in the visible text.
-- Lonio adds no unsubscribe link. The content must explain how to unsubscribe.
+- The plain-text copy of an email keeps only the visible text. Put everything important there.
+- Lonio adds no unsubscribe option. The content must explain how to unsubscribe.
 - A template whose `channel` differs from its campaign's channel is never sent.
 - A segment locks as soon as any campaign, even a draft, uses it.
 - Segment rules are not checked. A misspelled locale, source, tag or channel silently matches nobody.

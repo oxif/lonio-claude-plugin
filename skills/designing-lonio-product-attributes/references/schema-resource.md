@@ -10,7 +10,7 @@
 
 ## 1. The resource at a glance
 
-- URI: `lonio://catalog/product/attribute-sets/schema`
+- Listed in the Lonio connector's resources under the title below.
 - Title: "Product attribute schema". Format: JSON. Read only.
 - It describes, for every attribute set of the store, the attributes a product of that set has, plus the store locales and the fields a new product needs (units, product type, visibility values).
 - It needs the signed-in user's permission to view products and read access to the catalog.
@@ -69,9 +69,9 @@ The values above are illustrations. Field meanings:
 | `attribute_set.id` | The set ID. Product create and update take it as `attribute_set_id`. |
 | `attribute_set.code`, `attribute_set.name` | The set's code and name. |
 | `locales` | All store locale codes, sorted alphabetically. The same list for every set. Use these codes in labels and in localized values. |
-| `attributes` | The attributes linked in this set, sorted by their position in the set. |
+| `attributes` | The attributes assigned to this set, sorted by their position in the set. |
 
-`attributes[]`, one entry per linked attribute:
+`attributes[]`, one entry per assigned attribute:
 
 | Field | Meaning |
 |---|---|
@@ -111,7 +111,7 @@ Product writes themselves are covered by the skill `managing-lonio-catalog`.
 
 ## 4. Limits of the resource
 
-- It lists only attributes that are linked in a set. An attribute in no set does not appear.
+- It lists only attributes that are assigned to a set. An attribute in no set does not appear.
 - It does not show `is_filterable`, `is_searchable` or `is_system`, option IDs, option `sku`, option types or any labels. Use `Lonio:catalog_product_attribute_read` with the attribute's `id` for those.
 - It does not show category, brand or collection attributes. Use their read tools.
 - Group IDs and positions are not included. Use `Lonio:catalog_attribute_set_read`.

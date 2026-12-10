@@ -68,7 +68,7 @@ Resource types decide the booking rules:
 
 - Only `active` resources can be booked. A new resource without `status` is a draft.
 - A room in `out_of_service` cannot be booked at all, for any date.
-- Time is taken by drafts that have not expired and by bookings in `pending`, `confirmed`, `accepted`, `deposit_open` or `deposit_paid`, by scheduled maintenance windows, and by bookings or windows on a linked container or member resource.
+- Time is taken by drafts that have not expired and by bookings in `pending`, `confirmed`, `accepted`, `deposit_open` or `deposit_paid`, by scheduled maintenance windows, and by bookings or windows on a related container or member resource.
 - A blackout made here stops only online bookings by guests. Staff and Claude can still book, and availability here does not show it.
 - A draft holds its time for 15 minutes; each change through `Lonio:reservation_booking_update` holds it for 15 minutes from that change. A `venue` draft in a venue that books by service day does not expire.
 
@@ -210,7 +210,7 @@ For a room, also check `room_state`: an `out_of_service` room cannot be booked e
 - Confirming, cancelling, completing or marking a booking as no-show; checking stays in or out; moving a confirmed stay to another room.
 - Adding guests, contact details, documents, notes, items, prices, deposits, folios or orders to a booking; private-booking offers and deposits.
 - Changing bookings made on the online booking page or in the dashboard, or drafts that already have guests.
-- Creating, renaming or deleting resource groups; deleting resources; setting the capacity on request, member resources, or links to floor-plan tables, products or staff accounts.
+- Creating, renaming or deleting resource groups; deleting resources; setting the capacity on request, member resources, or ties to floor-plan tables, products or staff accounts.
 - Creating or editing task types; assigning tasks to people; deleting tasks.
 - Making a blackout stop staff bookings; titles and notes of blackouts and maintenance windows.
 - Venue settings: booking mode, opening and closing time, time zone, online party size limit, private bookings, minimum spend, deposits, reminders.

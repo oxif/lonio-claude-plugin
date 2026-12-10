@@ -50,7 +50,7 @@ The payload broke a rule. Nothing was saved.
 - "This tool does not take this field." means you sent a field the tool does not declare. Remove it.
 - Report and lookup tools use the same format for wrong inputs, for example a bad date format or a date range that is too long.
 - A rollback or recreate can fail with `validation_failed` when the old version no longer passes today's rules. The fields show what to fix.
-- What to do: correct only the listed fields, keep the rest, and send again. If the fix needs a decision (for example a different URL because the old one is taken), ask the user.
+- What to do: correct only the listed fields, keep the rest, and send again. If the fix needs a decision (for example a different slug because the old one is taken), ask the user.
 
 ## forbidden
 
@@ -152,7 +152,7 @@ What to do: explain the message to the user. Do not retry the same payload. Sugg
 
 ## Failures before a tool runs
 
-Some requests are refused before any tool runs. Claude then sees a connection or HTTP failure instead of a Lonio error code.
+Some requests are refused before any tool runs. Claude then sees a connection or server failure instead of a Lonio error code.
 
 | Situation | What to do |
 |---|---|

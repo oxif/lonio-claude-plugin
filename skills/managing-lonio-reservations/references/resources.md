@@ -72,7 +72,7 @@ Not settable through Claude (dashboard only):
 
 - the capacity on request: a larger party that staff may seat. Bookings by staff and Claude may use it. Availability output shows it as `capacity_on_request`;
 - member resources: the resources a container holds (for example the tables in a room). Booking a container also holds its members, and booking a member blocks its container. Availability output shows them as `member_resource_ids`;
-- the link to a floor-plan table, a product or a staff user account;
+- the tie to a floor-plan table, a product or a staff user account;
 - deleting a resource.
 
 ## Groups

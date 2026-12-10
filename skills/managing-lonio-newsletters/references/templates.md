@@ -20,7 +20,7 @@
 - A template holds the text of one message: `subject`, `preview_text` and `content`.
 - It is written for one `channel` and, optionally, one `locale`.
 - It belongs to a campaign through `campaign_id`. A template without `campaign_id` is never picked by a campaign.
-- Automations can also have their own templates. That link (`event_id`) is set in the dashboard and is only shown here.
+- Automations can also have their own templates. The automation (`event_id`) is chosen in the dashboard and is only shown here.
 - Only a switched-on template is ever sent. Templates made here are always switched off.
 
 ## 2. Channels and content format
@@ -33,8 +33,8 @@
 - Lonio checks only that `content` is text. It sets no length limit and does not check HTML for any channel.
 - Draft a non-email template only when the user asks for it, and tell them it cannot be sent at the moment.
 - For email, Lonio sends `content` exactly as saved, after filling in the placeholders. Nothing is cleaned or rewritten.
-- Write simple HTML with inline styles. Use full `https://` addresses for links and images.
-- Lonio adds no unsubscribe link and no unsubscribe header to campaign emails, and no placeholder produces one. Ask the user how recipients can unsubscribe and put that in the content.
+- Write simple HTML with inline styles. Give every image and button its full secure location, never a relative one.
+- Lonio adds no unsubscribe option and no unsubscribe header to campaign emails, and no placeholder produces one. Ask the user how recipients can unsubscribe and put that in the content.
 
 ## 3. Placeholders
 
@@ -50,13 +50,12 @@
 | Placeholder | Value |
 |---|---|
 | `{{ app.name }}` | A name from the server configuration. It may not be the store's name |
-| `{{ app.url }}` | An address from the server configuration. It may not be the storefront address |
 | `{{ campaign.id }}`, `{{ campaign.name }}`, `{{ campaign.code }}`, `{{ campaign.description }}` | Fields of the campaign that sends the message |
 | `{{ template.id }}`, `{{ template.name }}`, `{{ template.locale }}` | Fields of the template being sent |
 | `{{ subscriber.id }}` | The subscriber's ID |
 | `{{ subscriber.email }}`, `{{ subscriber.phone }}`, `{{ subscriber.whatsapp_number }}`, `{{ subscriber.telegram_chat_id }}` | The recipient's own contact details |
 | `{{ subscriber.locale }}`, `{{ subscriber.source }}` | The subscriber's saved locale and source |
-| `{{ customer.id }}`, `{{ customer.first_name }}`, `{{ customer.last_name }}`, `{{ customer.full_name }}`, `{{ customer.email }}` | From the customer account linked to the subscriber. Empty when there is no account |
+| `{{ customer.id }}`, `{{ customer.first_name }}`, `{{ customer.last_name }}`, `{{ customer.full_name }}`, `{{ customer.email }}` | From the subscriber's customer account. Empty when there is no account |
 | `{{ recipient.email }}` | The subscriber's email address |
 | `{{ recipient.channel_address }}` | The address this message goes to |
 | `{{ delivery.id }}`, `{{ delivery.scheduled_at }}` | The single message and its planned time (ISO 8601) |
@@ -80,7 +79,7 @@
 ### Privacy
 
 - Personal placeholders are filled only in the message sent to that person.
-- Do not put subscriber or customer placeholders inside link addresses.
+- Do not put subscriber or customer placeholders inside HTML tag attributes.
 
 ## 4. Subject, preview text and the plain-text copy
 
@@ -98,7 +97,7 @@
 ### Plain-text copy
 
 - Lonio builds the plain-text part of an email by removing every HTML tag from the filled-in `content`.
-- Link addresses inside `<a href="...">` disappear in that copy. Write important addresses in the visible text too.
+- Anything inside an HTML tag disappears in that copy. Put everything important in the visible text too.
 
 ## 5. Locales: which template a campaign sends
 
@@ -111,7 +110,7 @@
   4. among equals, the most recently changed template wins.
 - A template whose `channel` differs from its campaign's channel is never sent.
 - For several languages, make one campaign per language. Give each a segment with a `locales` rule and a template with that `locale`.
-- Automations choose in the same way. Templates linked to the automation itself come before the campaign's general templates.
+- Automations choose in the same way. Templates attached to the automation itself come before the campaign's general templates.
 
 ## 6. Template states: switched on and switched off
 
@@ -213,7 +212,7 @@ Changes a switched-off template. Fields that are not sent keep their values.
 
 ### Draft an email template with placeholders (preview first)
 
-This template belongs to a draft campaign that hands out a coupon, so every recipient has a customer account. Replace the shop address and the unsubscribe sentence with what the user gives you.
+This template belongs to a draft campaign that hands out a coupon, so every recipient has a customer account. Replace the shop sentence and the unsubscribe sentence with what the user gives you.
 
 ```json
 {
@@ -222,7 +221,7 @@ This template belongs to a draft campaign that hands out a coupon, so every reci
   "locale": "en",
   "subject": "Your spring voucher is here",
   "preview_text": "10% off your next order until 30 April",
-  "content": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222;padding:24px;\"><p>10% off your next order until 30 April.</p><p>Hello {{ customer.first_name }},</p><p>Thank you for shopping with us. Here is your personal code:</p><p style=\"font-size:22px;font-weight:bold;letter-spacing:1px;\">{{ coupon.code }}</p><p>The code works once, with your customer account.</p><p><a href=\"https://shop.example.com/\">Visit the shop</a>: https://shop.example.com/</p><p style=\"font-size:12px;color:#666666;\">You receive this email because you subscribed to our newsletter. To unsubscribe, visit https://shop.example.com/newsletter/unsubscribe</p></td></tr></table>",
+  "content": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#222222;padding:24px;\"><p>10% off your next order until 30 April.</p><p>Hello {{ customer.first_name }},</p><p>Thank you for shopping with us. Here is your personal code:</p><p style=\"font-size:22px;font-weight:bold;letter-spacing:1px;\">{{ coupon.code }}</p><p>The code works once, with your customer account.</p><p>Visit our shop for the whole spring range.</p><p style=\"font-size:12px;color:#666666;\">You receive this email because you subscribed to our newsletter. To unsubscribe, reply to this email with the word STOP.</p></td></tr></table>",
   "campaign_id": "0f8b1f2e-5c1a-4d7e-9a3b-2c4d5e6f7a81",
   "dry_run": true,
   "idempotency_key": "tpl-spring-voucher-2027-en-1"

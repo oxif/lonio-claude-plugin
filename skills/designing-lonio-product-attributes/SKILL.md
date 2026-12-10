@@ -34,7 +34,7 @@ Values on products, categories, brands and collections are written with the skil
 | `Lonio:catalog_attribute_set_read` | List sets or get one with its groups and attributes | no |
 | `Lonio:catalog_attribute_set_create` | Create a set as a copy of the default set | yes |
 | `Lonio:catalog_attribute_set_update` | Rename a set or replace its groups and attributes | yes |
-| Resource `lonio://catalog/product/attribute-sets/schema` | See every set's attributes, required flags, options, store locales, units and visibility values | no |
+| Resource "Product attribute schema" | See every set's attributes, required flags, options, store locales, units and visibility values | no |
 | Prompt `content_authoring` | Get the general step list for writing catalog or content records | no |
 
 If a tool named here is not in your tool list, the store has not made it available to Claude. Tell the user and point them to the Lonio dashboard. Do not try to reach the same result with other tools. The attribute and set tools stay off until the store switches them on on its MCP page.
@@ -68,7 +68,7 @@ Shared rules for all Lonio work are in the skill `using-lonio-stores`.
 
 ### 1. Look up the catalog schema before product writes
 
-1. Read the resource `lonio://catalog/product/attribute-sets/schema`.
+1. Read the resource "Product attribute schema" from the Lonio connector's resource list.
 2. Pick the set; note its `id`, its required attributes, localized attributes and option values.
 3. If the field the user needs is missing, use workflow 2, 3 or 7 first, then read the resource again.
 4. Write the product with the skill `managing-lonio-catalog`.

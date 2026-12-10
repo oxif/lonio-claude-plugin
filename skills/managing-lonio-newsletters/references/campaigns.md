@@ -6,7 +6,7 @@
 2. Campaign types
 3. Statuses and life cycle
 4. Which campaigns can be changed here
-5. Linked records
+5. Related records
 6. Finding the IDs
 7. Coupon discounts
 8. Time zone
@@ -60,7 +60,7 @@
 
 Otherwise it is refused with "Only a draft that was never sent and that no automation sends can be changed here." Changes to such campaigns stay in the dashboard.
 
-## 5. Linked records
+## 5. Related records
 
 ### `audience_id`
 
@@ -71,7 +71,7 @@ Otherwise it is refused with "Only a draft that was never sent and that no autom
 ### `segment_id`
 
 - The rules that narrow the audience.
-- Linking a segment locks it: the segment can no longer be changed here, even while the campaign is a draft.
+- Setting a segment locks it: the segment can no longer be changed here, even while the campaign is a draft.
 
 ### `provider_connection_id`
 
@@ -105,14 +105,14 @@ Otherwise it is refused with "Only a draft that was never sent and that no autom
 
 - Lonio makes one new code for each recipient. Nothing is made while the campaign is a draft.
 - Code format: a prefix, a hyphen, then 10 random capital letters and digits. The prefix is the campaign `code` in capital letters with everything except letters and digits removed, cut to 10 characters, or `NEWS` when nothing is left. Example: code `spring-voucher-2027-en` gives codes such as `SPRINGVOUC-7K2M9QX4LA`.
-- Each code works once, is linked to the recipient's customer account, and expires when the discount ends.
-- Only subscribers linked to a customer account receive the campaign. Others are skipped. Campaigns made here cannot change this.
+- Each code works once, is tied to the recipient's customer account, and expires when the discount ends.
+- Only subscribers with a customer account receive the campaign. Others are skipped. Campaigns made here cannot change this.
 - Put `{{ coupon.code }}` in the template to show the code.
 
 ### Changing it
 
 - Send `marketing_discount_id: null` on a draft to remove the coupon.
-- If the linked discount is later changed so that it is no longer a cart coupon discount, every update of the campaign is refused until you change or clear `marketing_discount_id`.
+- If the chosen discount is later changed so that it is no longer a cart coupon discount, every update of the campaign is refused until you change or clear `marketing_discount_id`.
 
 ## 8. Time zone
 
@@ -126,7 +126,7 @@ Tell the user what must be ready before they launch:
 
 - the channel can send: only `email`, and only when email is switched on for the store;
 - the campaign is a `broadcast` with no messages yet, and not `completed` or `archived`;
-- a coupon discount, if linked, is active at the planned send time;
+- a coupon discount, if set, is active at the planned send time;
 - a switched-on template whose `campaign_id` is this campaign and whose `channel` matches; for email it needs a subject and a body;
 - at least one eligible recipient, and at least one left after skipping suppressed addresses, switched-off channels and, with a coupon, subscribers without an account.
 
@@ -138,7 +138,7 @@ Lonio then creates one message per recipient, sends now or at the planned time, 
 - When the email provider reports an unsubscribe, Lonio marks the subscriber `unsubscribed`.
 - When it reports a bounce, a complaint, an unsubscribe or a rejection, Lonio suppresses that address for the channel. Suppressed addresses are skipped.
 - A subscriber's own channel preferences are respected.
-- Lonio adds no unsubscribe link to campaign emails. The template must say how to unsubscribe.
+- Lonio adds no unsubscribe option to campaign emails. The template must say how to unsubscribe.
 
 ## 11. `Lonio:marketing_newsletter_campaign_read`
 
@@ -187,7 +187,7 @@ Saves a draft broadcast.
 | `dry_run` | boolean | no | Preview without saving |
 | `idempotency_key` | string | no | Up to 255 characters |
 
-- Lonio sets the rest: `type` `broadcast`, `status` `draft`, per-recipient coupons when a discount is linked, and no coupons for subscribers without an account.
+- Lonio sets the rest: `type` `broadcast`, `status` `draft`, per-recipient coupons when a discount is set, and no coupons for subscribers without an account.
 - You cannot send `type`, `status`, `scheduled_at` or any other field. They are refused with "This tool does not take this field."
 - Two campaigns with the same name need different codes, because a code made from the name would be taken.
 
