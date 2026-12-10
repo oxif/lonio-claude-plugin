@@ -31,18 +31,28 @@ Summarises shop activity over the last days: how many events of each type the st
 
 ## Output
 
-```json
-{
-  "window": { "since": "2026-11-01T12:00:00+00:00", "until": "2026-12-01T12:00:00+00:00" },
-  "events": { "page_view": 5120, "search": 640, "pdp_view": 2210, "add_to_cart": 310, "order_complete": 88 },
-  "top_searches": [
-    { "query": "running shoes", "score": 41.5, "event_count": 23, "locale": "en" }
-  ],
-  "top_products": [
-    { "entity_id": "<product id>", "score": 96.0, "event_count": 18, "locale": "en" }
-  ]
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `window` | object of two strings | `since` `2026-11-01T12:00:00+00:00`, `until` `2026-12-01T12:00:00+00:00` |
+| `events.page_view` | number | `5120` |
+| `events.search` | number | `640` |
+| `events.pdp_view` | number | `2210` |
+| `events.add_to_cart` | number | `310` |
+| `events.order_complete` | number | `88` |
+| `top_searches` | array of objects | one item, in the `top_searches[]` table |
+| `top_products` | array of objects | one item, in the `top_products[]` table |
+
+`top_searches[]`, one row per item:
+
+| `query` (string) | `score` (number) | `event_count` (number) | `locale` (string) |
+|---|---|---|---|
+| `running shoes` | `41.5` | `23` | `en` |
+
+`top_products[]`, one row per item:
+
+| `entity_id` (string) | `score` (number) | `event_count` (number) | `locale` (string) |
+|---|---|---|---|
+| `<product id>` | `96.0` | `18` | `en` |
 
 | Part | Meaning |
 |---|---|

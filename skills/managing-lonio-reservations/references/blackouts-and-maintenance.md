@@ -172,40 +172,34 @@ Server offset in these examples: `+00:00`, as the read tools showed. The user's 
 
 A maintenance window for a room, 09:00 to 13:00 local time:
 
-```json
-{
-  "resource_id": "<room id>",
-  "status": "scheduled",
-  "start_at": "2026-12-15T08:00:00+00:00",
-  "end_at": "2026-12-15T12:00:00+00:00",
-  "idempotency_key": "maintenance-room-204-2026-12-15"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `resource_id` | string | `<room id>` |
+| `status` | string | `scheduled` |
+| `start_at` | string | `2026-12-15T08:00:00+00:00` |
+| `end_at` | string | `2026-12-15T12:00:00+00:00` |
+| `idempotency_key` | string | `maintenance-room-204-2026-12-15` |
 
 Result: `{ "ok": true, "id": "<maintenance id>", "revision_no": 1 }`. Then check the housekeeping task with `Lonio:reservation_task_read` (`filters.resource_id`).
 
 A blackout that closes a terrace table to online guests for a whole day (local midnight to midnight):
 
-```json
-{
-  "resource_id": "<table id>",
-  "status": "scheduled",
-  "start_at": "2026-12-23T23:00:00+00:00",
-  "end_at": "2026-12-24T23:00:00+00:00",
-  "idempotency_key": "blackout-terrace-7-2026-12-24"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `resource_id` | string | `<table id>` |
+| `status` | string | `scheduled` |
+| `start_at` | string | `2026-12-23T23:00:00+00:00` |
+| `end_at` | string | `2026-12-24T23:00:00+00:00` |
+| `idempotency_key` | string | `blackout-terrace-7-2026-12-24` |
 
 Cancelling the maintenance window:
 
-```json
-{
-  "id": "<maintenance id>",
-  "status": "cancelled",
-  "expected_version": "<updated_at from the read>",
-  "idempotency_key": "cancel-maintenance-room-204-2026-12-15"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `<maintenance id>` |
+| `status` | string | `cancelled` |
+| `expected_version` | string | `<updated_at from the read>` |
+| `idempotency_key` | string | `cancel-maintenance-room-204-2026-12-15` |
 
 ## Errors
 

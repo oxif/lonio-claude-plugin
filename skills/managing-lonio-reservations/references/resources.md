@@ -220,25 +220,21 @@ Typical cycle: `available` → check-in → `occupied` → check-out → `dirty`
 
 A table in an existing group that seats two to four guests, offered every 15 minutes, for 90 to 150 minutes. First as a preview:
 
-```json
-{
-  "name": "Table 12",
-  "type": "table",
-  "status": "active",
-  "group_id": "<group id from Lonio:reservation_resource_read>",
-  "additional": {
-    "capacity": 4,
-    "min_party_size": 2,
-    "max_party_size": 4,
-    "slot_interval_minutes": 15,
-    "min_duration_minutes": 90,
-    "max_duration_minutes": 150,
-    "online_bookable": true,
-    "exclusive_only": false
-  },
-  "dry_run": true
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `name` | string | `Table 12` |
+| `type` | string | `table` |
+| `status` | string | `active` |
+| `group_id` | string | `<group id from Lonio:reservation_resource_read>` |
+| `additional.capacity` | number | `4` |
+| `additional.min_party_size` | number | `2` |
+| `additional.max_party_size` | number | `4` |
+| `additional.slot_interval_minutes` | number | `15` |
+| `additional.min_duration_minutes` | number | `90` |
+| `additional.max_duration_minutes` | number | `150` |
+| `additional.online_bookable` | boolean | `true` |
+| `additional.exclusive_only` | boolean | `false` |
+| `dry_run` | boolean | `true` |
 
 Checks: `max_party_size` and `min_party_size` are not greater than `capacity`; `max_duration_minutes` is not smaller than `min_duration_minutes`; `group_id` must exist. Then send the same payload without `dry_run` and with a new `idempotency_key`.
 
@@ -246,13 +242,12 @@ To add translated names, add `"labels": [{ "locale_id": <id from an existing res
 
 Raising the capacity later (only the sent key changes):
 
-```json
-{
-  "id": "<resource id>",
-  "additional": { "capacity": 6, "max_party_size": 6 },
-  "idempotency_key": "table-12-capacity-6"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `<resource id>` |
+| `additional.capacity` | number | `6` |
+| `additional.max_party_size` | number | `6` |
+| `idempotency_key` | string | `table-12-capacity-6` |
 
 ## Errors
 

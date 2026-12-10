@@ -190,51 +190,52 @@ Undo: run the opposite action (`reopen` after `complete` or `cancel`). A room st
 
 1. Find the cleaning type:
 
-```json
-{ "search": "cleaning", "filters": { "status": true } }
-```
+| Field | Type | Value |
+|---|---|---|
+| `search` | string | `cleaning` |
+| `filters.status` | boolean | `true` |
 
 Use the `id` of the type whose `name` is exactly `cleaning`.
 
 2. Create the task on the room:
 
-```json
-{
-  "type_id": "<cleaning type id>",
-  "resource_id": "<room id>",
-  "start_at": "2026-12-15T13:00:00+01:00",
-  "end_at": "2026-12-15T14:00:00+01:00",
-  "description": "Clean room 204 after the repair",
-  "idempotency_key": "cleaning-room-204-2026-12-15"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `type_id` | string | `<cleaning type id>` |
+| `resource_id` | string | `<room id>` |
+| `start_at` | string | `2026-12-15T13:00:00+01:00` |
+| `end_at` | string | `2026-12-15T14:00:00+01:00` |
+| `description` | string | `Clean room 204 after the repair` |
+| `idempotency_key` | string | `cleaning-room-204-2026-12-15` |
 
 Result: `{ "ok": true, "id": "<task id>", "revision_no": 1 }`.
 
 3. Start it when the cleaner begins:
 
-```json
-{ "id": "<task id>", "action": "start", "idempotency_key": "start-cleaning-room-204-2026-12-15" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `<task id>` |
+| `action` | string | `start` |
+| `idempotency_key` | string | `start-cleaning-room-204-2026-12-15` |
 
 4. Complete it:
 
-```json
-{ "id": "<task id>", "action": "complete", "idempotency_key": "complete-cleaning-room-204-2026-12-15" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `<task id>` |
+| `action` | string | `complete` |
+| `idempotency_key` | string | `complete-cleaning-room-204-2026-12-15` |
 
 The room becomes `inspected` unless it is `occupied`, `out_of_service` or `blocked`. Check `room_state` with `Lonio:reservation_resource_read`.
 
 A task for a booking, taking its times from the booking:
 
-```json
-{
-  "type_id": "<setup type id>",
-  "event_id": "<booking id>",
-  "description": "Set up a high chair",
-  "idempotency_key": "setup-highchair-<booking id>"
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `type_id` | string | `<setup type id>` |
+| `event_id` | string | `<booking id>` |
+| `description` | string | `Set up a high chair` |
+| `idempotency_key` | string | `setup-highchair-<booking id>` |
 
 ## Errors
 

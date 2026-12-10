@@ -19,45 +19,47 @@
 
 ## 2. Output, field by field
 
-```json
-{
-  "attribute_sets": [
-    {
-      "entity": "catalog_product",
-      "attribute_set": { "id": 3, "code": "clothing", "name": "Clothing" },
-      "locales": ["de_AT", "en_US"],
-      "attributes": [
-        {
-          "code": "fabric",
-          "name": "Fabric",
-          "group": null,
-          "backend_type": "string",
-          "frontend_type": "string",
-          "required": false,
-          "unique": false,
-          "localized": false,
-          "default": null,
-          "options": [
-            { "value": "cotton", "default": true },
-            { "value": "linen", "default": false }
-          ]
-        }
-      ]
-    }
-  ],
-  "product_shell": {
-    "units": [ { "id": "<unit id>", "name": "Piece", "symbol": "pc" } ],
-    "type": "simple",
-    "visibilities": [
-      { "value": 1, "name": "VISIBILITY_NOT_VISIBLE" },
-      { "value": 2, "name": "VISIBILITY_IN_CATALOG" },
-      { "value": 3, "name": "VISIBILITY_IN_SEARCH" },
-      { "value": 4, "name": "VISIBILITY_BOTH" }
-    ],
-    "note": "<explanation text>"
-  }
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `attribute_sets` | array of objects | one item, in the `attribute_sets[]` table |
+| `product_shell.units` | array of objects | one item, in the `product_shell.units[]` table |
+| `product_shell.type` | string | `simple` |
+| `product_shell.visibilities` | array of objects | 4 items, in the `product_shell.visibilities[]` table |
+| `product_shell.note` | string | `<explanation text>` |
+
+`attribute_sets[]`, one row per item:
+
+| # | `entity` (string) | `attribute_set.id` (number) | `attribute_set.code` (string) | `attribute_set.name` (string) | `locales` (array of string) | `attributes` (array of objects) |
+|---|---|---|---|---|---|---|
+| 1 | `catalog_product` | `3` | `clothing` | `Clothing` | `de_AT`, `en_US` | one item, in the `attribute_sets[].attributes[]` table |
+
+`product_shell.units[]`, one row per item:
+
+| `id` (string) | `name` (string) | `symbol` (string) |
+|---|---|---|
+| `<unit id>` | `Piece` | `pc` |
+
+`product_shell.visibilities[]`, one row per item:
+
+| `value` (number) | `name` (string) |
+|---|---|
+| `1` | `VISIBILITY_NOT_VISIBLE` |
+| `2` | `VISIBILITY_IN_CATALOG` |
+| `3` | `VISIBILITY_IN_SEARCH` |
+| `4` | `VISIBILITY_BOTH` |
+
+`attribute_sets[].attributes[]`, one row per item:
+
+| `attribute_sets[]` # | # | `code` (string) | `name` (string) | `group` (null) | `backend_type` (string) | `frontend_type` (string) | `required` (boolean) | `unique` (boolean) | `localized` (boolean) | `default` (null) | `options` (array of objects) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | `fabric` | `Fabric` | `null` | `string` | `string` | `false` | `false` | `false` | `null` | 2 items, in the `attribute_sets[].attributes[].options[]` table |
+
+`attribute_sets[].attributes[].options[]`, one row per item:
+
+| `attribute_sets[].attributes[]` # | `value` (string) | `default` (boolean) |
+|---|---|---|
+| 1 | `cotton` | `true` |
+| 1 | `linen` | `false` |
 
 The values above are illustrations. Field meanings:
 

@@ -37,24 +37,21 @@ Returns daily sales figures, the same figures as the dashboard's daily sales rep
 
 ## Output
 
-```json
-{
-  "data": [
-    {
-      "date": "2026-11-01",
-      "invoice_count": 14,
-      "discount": "12.0000",
-      "deposit_amount": "1.5000",
-      "shipping_amount": "9.9000",
-      "items_count": "37.0000",
-      "subtotal": "402.5000",
-      "tax": "82.1000",
-      "total": "484.6000"
-    }
-  ],
-  "meta": { "current_page": 1, "from": 1, "last_page": 1, "per_page": 31, "to": 30, "total": 30 }
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `data` | array of objects | one item, in the `data[]` table |
+| `meta.current_page` | number | `1` |
+| `meta.from` | number | `1` |
+| `meta.last_page` | number | `1` |
+| `meta.per_page` | number | `31` |
+| `meta.to` | number | `30` |
+| `meta.total` | number | `30` |
+
+`data[]`, one row per item:
+
+| `date` (string) | `invoice_count` (number) | `discount` (string) | `deposit_amount` (string) | `shipping_amount` (string) | `items_count` (string) | `subtotal` (string) | `tax` (string) | `total` (string) |
+|---|---|---|---|---|---|---|---|---|
+| `2026-11-01` | `14` | `12.0000` | `1.5000` | `9.9000` | `37.0000` | `402.5000` | `82.1000` | `484.6000` |
 
 - One row per day of the range, including days without documents (all zeros).
 - `meta.total` is the number of days. `meta.last_page` tells you whether more pages exist.
@@ -134,29 +131,39 @@ Other reports do not make these adjustments.
 
 November invoices:
 
-```json
-{ "report": "invoices", "start": "2026-11-01", "end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `invoices` |
+| `start` | string | `2026-11-01` |
+| `end` | string | `2026-11-30` |
 
 One day of orders:
 
-```json
-{ "report": "orders", "start": "2026-11-28", "end": "2026-11-28" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `orders` |
+| `start` | string | `2026-11-28` |
+| `end` | string | `2026-11-28` |
 
 A full year in four pages:
 
-```json
-{ "report": "invoices", "start": "2025-12-01", "end": "2026-11-30", "per_page": 100, "page": 1 }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `invoices` |
+| `start` | string | `2025-12-01` |
+| `end` | string | `2026-11-30` |
+| `per_page` | number | `100` |
+| `page` | number | `1` |
 
 Then `page` 2, 3 and 4.
 
 Carts of the last week:
 
-```json
-{ "report": "carts", "start": "2026-11-24", "end": "2026-11-30" }
-```
+| Field | Type | Value |
+|---|---|---|
+| `report` | string | `carts` |
+| `start` | string | `2026-11-24` |
+| `end` | string | `2026-11-30` |
 
 ## Errors
 

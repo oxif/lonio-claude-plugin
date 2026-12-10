@@ -53,12 +53,19 @@ Behavior:
 - Locale IDs come back as numbers, for example `"locales": [1]`. Write tools take them as strings: `["1"]`. Numbers give `validation_failed`.
 - Output in list mode:
 
-```json
-{
-  "data": [ { "id": "…", "updated_at": "2026-11-30T09:15:00+00:00" } ],
-  "meta": { "total": 57, "per_page": 20, "current_page": 1, "last_page": 3 }
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `data` | array of objects | one item, in the `data[]` table |
+| `meta.total` | number | `57` |
+| `meta.per_page` | number | `20` |
+| `meta.current_page` | number | `1` |
+| `meta.last_page` | number | `3` |
+
+`data[]`, one row per item:
+
+| `id` (string) | `updated_at` (string) |
+|---|---|
+| `…` | `2026-11-30T09:15:00+00:00` |
 
 - `page` currently has no effect on these tools: `meta.current_page` stays 1 whatever you ask for. Do not loop over pages. Raise `per_page` to 100, narrow the list with `search` or `filters`, and tell the user when `meta.total` is larger than what you read. `Lonio:settings_reference_read` is an exception: its `page` works.
 - Read tools never change anything and are not limited by the change limit.
@@ -134,17 +141,18 @@ The save goes through the same code as the dashboard. Search indexing, events an
 - A dry run counts toward the change limit.
 - Output:
 
-```json
-{
-  "ok": true,
-  "dry_run": true,
-  "valid": true,
-  "operation": "update",
-  "would_write": { "title": "About us", "content_heading": "About us", "status": true },
-  "id": "<record id>",
-  "changed": { "title": { "from": "About", "to": "About us" } }
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `ok` | boolean | `true` |
+| `dry_run` | boolean | `true` |
+| `valid` | boolean | `true` |
+| `operation` | string | `update` |
+| `would_write.title` | string | `About us` |
+| `would_write.content_heading` | string | `About us` |
+| `would_write.status` | boolean | `true` |
+| `id` | string | `<record id>` |
+| `changed.title.from` | string | `About` |
+| `changed.title.to` | string | `About us` |
 
 - `would_write` is the payload after validation, as the save would receive it. It can contain values the form added, such as defaults.
 - `id` and `changed` appear only for updates.
@@ -191,9 +199,12 @@ Each update tool's description says which style it uses.
 - Before the call: read the record, show the user what will be deleted and what depends on it, and get a clear yes.
 - The record's full state is saved before the delete. Output:
 
-```json
-{ "ok": true, "id": "<deleted id>", "revision_no": 7, "recoverable": true }
-```
+| Field | Type | Value |
+|---|---|---|
+| `ok` | boolean | `true` |
+| `id` | string | `<deleted id>` |
+| `revision_no` | number | `7` |
+| `recoverable` | boolean | `true` |
 
 - Keep `id`. `Lonio:revision_restore_deleted` takes it to recreate the record with a new ID. History of the old ID can no longer be listed.
 - A delete removes the record from the storefront and search at once. References from other records (menu items, product assignments) are not recreated by a later restore.
@@ -229,20 +240,18 @@ The user asks to publish the page "About us".
 1. `Lonio:content_page_read` with `{"search": "About us"}`. One match. Then read it by `id` to get `title`, `meta_title`, `content`, `locales` and `updated_at`. The page read does not return `content_heading` or `meta_robots`.
 2. Dry run with every editable field, `status` changed, everything else unchanged. For `content_heading` and `meta_robots`, send your best guess: when a guess differs from the stored value, `changed` lists that field with the stored value under `from`. Put those stored values into the real call. A field missing from `changed` already matches. Send `locales` as strings.
 
-```json
-{
-  "id": "<page id>",
-  "title": "About us",
-  "content_heading": "About us",
-  "meta_robots": "INDEX, FOLLOW",
-  "status": true,
-  "locales": ["1"],
-  "content": "<the content string exactly as read>",
-  "meta_title": "About us",
-  "expected_version": "2026-11-30T09:15:00+00:00",
-  "dry_run": true
-}
-```
+| Field | Type | Value |
+|---|---|---|
+| `id` | string | `<page id>` |
+| `title` | string | `About us` |
+| `content_heading` | string | `About us` |
+| `meta_robots` | string | `INDEX, FOLLOW` |
+| `status` | boolean | `true` |
+| `locales` | array of string | `1` |
+| `content` | string | `<the content string exactly as read>` |
+| `meta_title` | string | `About us` |
+| `expected_version` | string | `2026-11-30T09:15:00+00:00` |
+| `dry_run` | boolean | `true` |
 
 3. Show the preview and say the page will be public. Wait for a yes.
 4. Send the same payload without `dry_run` and with `"idempotency_key": "<new UUID>"`.
