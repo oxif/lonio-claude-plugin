@@ -66,8 +66,8 @@ Only `email` can be sent. Other channels can be drafted, but the store cannot se
 
 ### 1. Draft an email newsletter
 
-1. `Lonio:marketing_newsletter_campaign_read` with `filters.channel` `email`. Read one or two recent campaigns with `id` to learn the store's `audience_id`, `provider_connection_id`, `timezone` and code style.
-2. `Lonio:marketing_newsletter_template_read` with `filters.channel` `email`. Read a recent template with `id` to match the store's tone, layout and language.
+1. `Lonio:marketing_newsletter_campaign_read` with the `channel` filter set to `email`. Read one or two recent campaigns with `id` to learn the store's `audience_id`, `provider_connection_id`, `timezone` and code style.
+2. `Lonio:marketing_newsletter_template_read` with the `channel` filter set to `email`. Read a recent template with `id` to match the store's tone, layout and language.
 3. Choose recipients:
    - reuse a segment found with `Lonio:marketing_newsletter_segment_read`, or
    - create one (workflow 3).
@@ -156,7 +156,7 @@ Run this before creating or changing products, changing stock, or creating or sa
 ## Gotchas
 
 - A placeholder that is unknown or empty stays in the message exactly as typed. Check every placeholder against the list in the templates reference.
-- `{{ store.name }}`, `{{ subscriber.first_name }}` and `{{ campaign.title }}` are not filled in, even if existing templates use them. `{{ app.name }}` comes from the server and may not be the store's own name. Write the store name as plain text.
+- Only the placeholders in the templates reference are filled in. Others, such as a store name placeholder, `{{ subscriber.first_name }}` or `{{ campaign.title }}`, stay as typed even if existing templates use them. The `app` name placeholder comes from the server and may not be the store's own name. Write the store name as plain text.
 - `preview_text` is saved but not added to the email. Put a preview sentence at the start of `content` too.
 - The plain-text copy of an email keeps only the visible text. Put everything important there.
 - Lonio adds no unsubscribe option. The content must explain how to unsubscribe.

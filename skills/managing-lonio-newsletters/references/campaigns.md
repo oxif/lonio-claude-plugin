@@ -154,7 +154,7 @@ Lists campaigns, or returns one with its delivery statistics. Recipients are nev
 | `search` | string | Part of the `name` or `code` |
 | `filters.status` | string | `draft`, `scheduled`, `active`, `paused`, `completed` or `archived` |
 | `filters.type` | string | `broadcast`, `automation` or `transactional` |
-| `filters.channel` | string | `email`, `sms`, `whatsapp`, `telegram`, `push` or `webhook` |
+| `channel` in `filters` | string | `email`, `sms`, `whatsapp`, `telegram`, `push` or `webhook` |
 
 ### Output
 

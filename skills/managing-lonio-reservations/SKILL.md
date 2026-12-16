@@ -26,7 +26,7 @@ If a tool named here is not in your tool list, the store has not made it availab
 | | `Lonio:reservation_booking_create` | Create a draft booking after checking availability and limits |
 | | `Lonio:reservation_booking_update` | Change a draft made here that has no guests yet (action) |
 | Blackouts | `Lonio:reservation_blackout_read` | List or get blackouts |
-| | `Lonio:reservation_blackout_create` | Stop online bookings of a resource for a time |
+| | `Lonio:reservation_blackout_create` | Block online bookings of a resource for a time |
 | | `Lonio:reservation_blackout_update` | Change a blackout; fields not sent keep their values |
 | | `Lonio:reservation_blackout_delete` | Delete a blackout (recoverable with a new ID) |
 | Maintenance | `Lonio:reservation_maintenance_read` | List or get maintenance windows |
@@ -77,7 +77,7 @@ Resource types decide the booking rules:
 ### 1. Find resources and groups
 
 1. `Lonio:reservation_resource_read` with `filters.type` (for example `table`) and `filters.status: "active"`, or `search` by name.
-2. Group IDs come from the resources' `group_id`. There is no group list. In a service-day venue, service-mode availability shows `group.name` next to each ID.
+2. Group IDs come from the resources' `group_id`. There is no group list. In a service-day venue, service-mode availability shows the group's `name` next to each ID.
 3. For one resource in full (including `labels`), read it by `id`.
 
 ### 2. Add a table, room, staff member or vehicle
@@ -144,7 +144,7 @@ For a room, also check `room_state`: an `out_of_service` room cannot be booked e
 3. Skip child bookings (with `parent_id`) when counting parties.
 4. Report times in the booking's `timezone`.
 
-### 10. Stop online bookings for a time (blackout)
+### 10. Block online bookings for a time (blackout)
 
 1. Confirm the resource and the period. Convert local times to the offset the read tools show.
 2. List the resource's bookings and name every overlapping one; they are not moved or cancelled.

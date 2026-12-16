@@ -136,12 +136,7 @@ Shortened result for one table with a 15-minute interval and a booking from 18:0
 
 | Field | Type | Value |
 |---|---|---|
-| `range.start_at` | string | `2026-12-12T18:00:00+01:00` |
-| `range.end_at` | string | `2026-12-12T22:00:00+01:00` |
-| `range.timezone` | string | `Europe/Vienna` |
-| `range.channel` | string | `admin` |
-| `range.duration_minutes` | number | `120` |
-| `range.party_size` | number | `4` |
+| `range` | object | `start_at` `2026-12-12T18:00:00+01:00`, `end_at` `2026-12-12T22:00:00+01:00`, `timezone` `Europe/Vienna`, `channel` `admin`, `duration_minutes` `120`, `party_size` `4` |
 | `resources` | array of objects | one item, in the `resources[]` table |
 
 `resources[]`, one row per item:

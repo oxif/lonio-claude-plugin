@@ -42,29 +42,30 @@
 
 - Write `{{ name }}`. Spaces inside the braces are optional: `{{name}}` works too.
 - A name may contain letters, digits, `_`, `.` and `-`.
+- The names Lonio fills in have two parts joined by a dot: a group and one of its fields from the table below, as in `{{ coupon.code }}`.
 - Placeholders work in `subject`, `preview_text` and `content`.
 - They are filled for each recipient when the message is prepared for sending. You never see the filled values.
 
 ### What is filled in
 
-| Placeholder | Value |
-|---|---|
-| `{{ app.name }}` | A name from the server configuration. It may not be the store's name |
-| `{{ campaign.id }}`, `{{ campaign.name }}`, `{{ campaign.code }}`, `{{ campaign.description }}` | Fields of the campaign that sends the message |
-| `{{ template.id }}`, `{{ template.name }}`, `{{ template.locale }}` | Fields of the template being sent |
-| `{{ subscriber.id }}` | The subscriber's ID |
-| `{{ subscriber.email }}`, `{{ subscriber.phone }}`, `{{ subscriber.whatsapp_number }}`, `{{ subscriber.telegram_chat_id }}` | The recipient's own contact details |
-| `{{ subscriber.locale }}`, `{{ subscriber.source }}` | The subscriber's saved locale and source |
-| `{{ customer.id }}`, `{{ customer.first_name }}`, `{{ customer.last_name }}`, `{{ customer.full_name }}`, `{{ customer.email }}` | From the subscriber's customer account. Empty when there is no account |
-| `{{ recipient.email }}` | The subscriber's email address |
-| `{{ recipient.channel_address }}` | The address this message goes to |
-| `{{ delivery.id }}`, `{{ delivery.scheduled_at }}` | The single message and its planned time (ISO 8601) |
-| `{{ coupon.code }}` | The single-use coupon code made for this recipient, when the campaign hands out coupons |
-| `{{ coupon.expires_at }}` | When that code expires, as an ISO 8601 date and time. Empty when the discount has no end |
-| `{{ coupon.id }}`, `{{ coupon.discount_id }}`, `{{ coupon.mode }}`, `{{ coupon.customer_bound }}`, `{{ coupon.redeemable }}`, `{{ coupon.preview_only }}`, `{{ coupon.label }}`, `{{ coupon.source }}` | Technical coupon details. Rarely useful in a message |
-| `{{ now.date }}` | The date the message is prepared, as `YYYY-MM-DD` |
-| `{{ now.datetime }}` | The date and time, as `YYYY-MM-DD HH:MM:SS` |
-| `{{ now.iso8601 }}` | The date and time in ISO 8601 |
+| Group | Fields | Value |
+|---|---|---|
+| `app` | `name` | A name from the server configuration. It may not be the store's name |
+| `campaign` | `id`, `name`, `code`, `description` | Fields of the campaign that sends the message |
+| `template` | `id`, `name`, `locale` | Fields of the template being sent |
+| `subscriber` | `id` | The subscriber's ID |
+| `subscriber` | `email`, `phone`, `whatsapp_number`, `telegram_chat_id` | The recipient's own contact details |
+| `subscriber` | `locale`, `source` | The subscriber's saved locale and source |
+| `customer` | `id`, `first_name`, `last_name`, `full_name`, `email` | From the subscriber's customer account. Empty when there is no account |
+| `recipient` | `email` | The subscriber's email address |
+| `recipient` | `channel_address` | The address this message goes to |
+| `delivery` | `id`, `scheduled_at` | The single message and its planned time (ISO 8601) |
+| `coupon` | `code` | The single-use coupon code made for this recipient, when the campaign hands out coupons |
+| `coupon` | `expires_at` | When that code expires, as an ISO 8601 date and time. Empty when the discount has no end |
+| `coupon` | `id`, `discount_id`, `mode`, `customer_bound`, `redeemable`, `preview_only`, `label`, `source` | Technical coupon details. Rarely useful in a message |
+| `now` | `date` | The date the message is prepared, as `YYYY-MM-DD` |
+| `now` | `datetime` | The date and time, as `YYYY-MM-DD HH:MM:SS` |
+| `now` | `iso8601` | The date and time in ISO 8601 |
 
 ### How filling works
 
@@ -73,7 +74,7 @@
 - `{{ coupon.code }}` is filled only in campaigns that hand out coupons. Elsewhere it stays as typed.
 - Values are inserted as they are, without HTML escaping.
 - `true` and `false` become the words `true` and `false`. Lists become JSON text.
-- Some templates in a store may use `{{ store.name }}`, `{{ subscriber.first_name }}` or `{{ campaign.title }}`. Lonio does not fill these in. When you edit such a template, replace them with plain text or a placeholder from the table.
+- Some templates in a store may use a group or field that is not in the table, such as a `store` group, `{{ subscriber.first_name }}` or `{{ campaign.title }}`. Lonio does not fill these in. When you edit such a template, replace them with plain text or a placeholder from the table.
 - The template's `variables` list (shown by the read tool) does not change what is filled in.
 
 ### Privacy
@@ -135,7 +136,7 @@ Lists templates, or returns one template with its content.
 | `per_page` | integer | 1 to 100. Default 20 |
 | `page` | integer | From 1. Default 1 |
 | `search` | string | Part of the `name` or `subject` |
-| `filters.channel` | string | `email`, `sms`, `whatsapp`, `telegram`, `push` or `webhook` |
+| `channel` in `filters` | string | `email`, `sms`, `whatsapp`, `telegram`, `push` or `webhook` |
 | `filters.status` | boolean | `true` for switched-on templates, `false` for switched-off ones |
 | `filters.campaign_id` | string | Templates of one campaign |
 

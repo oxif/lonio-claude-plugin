@@ -40,12 +40,7 @@ Returns daily sales figures, the same figures as the dashboard's daily sales rep
 | Field | Type | Value |
 |---|---|---|
 | `data` | array of objects | one item, in the `data[]` table |
-| `meta.current_page` | number | `1` |
-| `meta.from` | number | `1` |
-| `meta.last_page` | number | `1` |
-| `meta.per_page` | number | `31` |
-| `meta.to` | number | `30` |
-| `meta.total` | number | `30` |
+| `meta` | object of six numbers | `current_page` `1`, `from` `1`, `last_page` `1`, `per_page` `31`, `to` `30`, `total` `30` |
 
 `data[]`, one row per item:
 
@@ -54,7 +49,7 @@ Returns daily sales figures, the same figures as the dashboard's daily sales rep
 | `2026-11-01` | `14` | `12.0000` | `1.5000` | `9.9000` | `37.0000` | `402.5000` | `82.1000` | `484.6000` |
 
 - One row per day of the range, including days without documents (all zeros).
-- `meta.total` is the number of days. `meta.last_page` tells you whether more pages exist.
+- In `meta`, `total` is the number of days and `last_page` tells you whether more pages exist.
 - Amounts can come as text with four decimals or as numbers. Convert them before adding.
 
 ## Rows per report

@@ -56,10 +56,7 @@ Behavior:
 | Field | Type | Value |
 |---|---|---|
 | `data` | array of objects | one item, in the `data[]` table |
-| `meta.total` | number | `57` |
-| `meta.per_page` | number | `20` |
-| `meta.current_page` | number | `1` |
-| `meta.last_page` | number | `3` |
+| `meta` | object of four numbers | `total` `57`, `per_page` `20`, `current_page` `1`, `last_page` `3` |
 
 `data[]`, one row per item:
 
@@ -67,7 +64,7 @@ Behavior:
 |---|---|
 | `…` | `2026-11-30T09:15:00+00:00` |
 
-- `page` currently has no effect on these tools: `meta.current_page` stays 1 whatever you ask for. Do not loop over pages. Raise `per_page` to 100, narrow the list with `search` or `filters`, and tell the user when `meta.total` is larger than what you read. `Lonio:settings_reference_read` is an exception: its `page` works.
+- `page` currently has no effect on these tools: `meta.current_page` stays 1 whatever you ask for. Do not loop over pages. Raise `per_page` to 100, narrow the list with `search` or `filters`, and tell the user when `total` in `meta` is larger than what you read. `Lonio:settings_reference_read` is an exception: its `page` works.
 - Read tools never change anything and are not limited by the change limit.
 
 ## Search and filters per read tool
@@ -151,8 +148,7 @@ The save goes through the same code as the dashboard. Search indexing, events an
 | `would_write.content_heading` | string | `About us` |
 | `would_write.status` | boolean | `true` |
 | `id` | string | `<record id>` |
-| `changed.title.from` | string | `About` |
-| `changed.title.to` | string | `About us` |
+| `changed.title` | object of two strings | `from` `About`, `to` `About us` |
 
 - `would_write` is the payload after validation, as the save would receive it. It can contain values the form added, such as defaults.
 - `id` and `changed` appear only for updates.

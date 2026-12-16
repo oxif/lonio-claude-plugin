@@ -34,11 +34,7 @@ Summarises shop activity over the last days: how many events of each type the st
 | Field | Type | Value |
 |---|---|---|
 | `window` | object of two strings | `since` `2026-11-01T12:00:00+00:00`, `until` `2026-12-01T12:00:00+00:00` |
-| `events.page_view` | number | `5120` |
-| `events.search` | number | `640` |
-| `events.pdp_view` | number | `2210` |
-| `events.add_to_cart` | number | `310` |
-| `events.order_complete` | number | `88` |
+| `events` | object of five numbers | `page_view` `5120`, `search` `640`, `pdp_view` `2210`, `add_to_cart` `310`, `order_complete` `88` |
 | `top_searches` | array of objects | one item, in the `top_searches[]` table |
 | `top_products` | array of objects | one item, in the `top_products[]` table |
 

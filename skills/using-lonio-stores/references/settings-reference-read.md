@@ -35,9 +35,7 @@ Rows are ordered by ID, lowest first.
 | Field | Type | Value |
 |---|---|---|
 | `data` | array of objects | one item, in the `data[]` table |
-| `meta.total` | number | `1` |
-| `meta.current_page` | number | `1` |
-| `meta.last_page` | number | `1` |
+| `meta` | object of three numbers | `total` `1`, `current_page` `1`, `last_page` `1` |
 
 `data[]`, one row per item:
 
@@ -57,7 +55,7 @@ Rows are ordered by ID, lowest first.
 | `units` | `id`, `name`, `symbol` | Units of measure, for example piece or kilogram. |
 | `tax_classes` | `id`, `name`, `type` | Tax classes as the store set them up. |
 | `tax_rates` | `id`, `name`, `rate`, `country_id`, `state_id`, `postal_code` | A tax rate and the country, state and postal code it is set up for. |
-| `payment_methods` | `id`, `name`, `type`, `driver`, `active` | `active` is true when the method is switched on. Settings and credentials are never returned. |
+| `payment_methods` | `id`, `name`, `type`, `driver`, `active` | `active` is true when the method is switched on. Settings and secret values are never returned. |
 | `order_statuses` | `id`, `name`, `state`, `default`, `status` | `state` is the order state the status belongs to. `default` marks the status new orders get. `status` is true when the status is enabled. |
 
 Order states: `new`, `pending`, `pending_payment`, `paid`, `prepare`, `processing`, `completed`, `hold`, `closed`, `cancelled`. Several statuses can share one state.

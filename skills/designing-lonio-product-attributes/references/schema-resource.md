@@ -29,7 +29,7 @@
 
 `attribute_sets[]`, one row per item:
 
-| # | `entity` (string) | `attribute_set.id` (number) | `attribute_set.code` (string) | `attribute_set.name` (string) | `locales` (array of string) | `attributes` (array of objects) |
+| # | `entity` (string) | `id` in `attribute_set` (number) | `code` in `attribute_set` (string) | `name` in `attribute_set` (string) | `locales` (array of string) | `attributes` (array of objects) |
 |---|---|---|---|---|---|---|
 | 1 | `catalog_product` | `3` | `clothing` | `Clothing` | `de_AT`, `en_US` | one item, in the `attribute_sets[].attributes[]` table |
 
@@ -68,8 +68,8 @@ The values above are illustrations. Field meanings:
 | Field | Meaning |
 |---|---|
 | `entity` | Always `catalog_product`. |
-| `attribute_set.id` | The set ID. Product create and update take it as `attribute_set_id`. |
-| `attribute_set.code`, `attribute_set.name` | The set's code and name. |
+| `id` in `attribute_set` | The set ID. Product create and update take it as `attribute_set_id`. |
+| `code` and `name` in `attribute_set` | The set's code and name. |
 | `locales` | All store locale codes, sorted alphabetically. The same list for every set. Use these codes in labels and in localized values. |
 | `attributes` | The attributes assigned to this set, sorted by their position in the set. |
 
@@ -100,7 +100,7 @@ The values above are illustrations. Field meanings:
 ## 3. Using the resource before product writes
 
 1. Read the resource before creating or updating products, and again after you changed attributes or sets.
-2. Pick the set the user means by `attribute_set.code` or `name`. Use `attribute_set.id` as `attribute_set_id`.
+2. Pick the set the user means by the `code` or `name` in its `attribute_set`. Use the `id` there as `attribute_set_id`.
 3. Send a value for every attribute with `required: true`. A required attribute sent empty is refused.
 4. For `localized: true`, write a value per locale the user wants. For `localized: false`, one value covers all languages.
 5. For an attribute with `options`, send one of the listed option `value`s.

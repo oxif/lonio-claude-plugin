@@ -30,7 +30,7 @@ These are the messages the user sees during sign-in, and what they mean.
 | "Verify your email address before you connect an AI app." | The account's email address is not verified. | Verify the email address, then connect again. |
 | "Turn on AI app access for your account in the dashboard first." | The user has not switched on AI app access for their own account. | Turn it on in the dashboard, then connect again. |
 | "Your AI app access is being updated. Please try again in a moment." | Access for this user is being switched on or off right now. | Wait the few seconds shown, then try again. |
-| "These credentials do not match our records." | Wrong email address or password. | Try again. |
+| A message that the sign-in details do not match the records. | Wrong email address or password. | Try again. |
 | "Too many sign-in attempts. Please try again in N seconds." | Five failed attempts from one place, or twenty for one account within 15 minutes. | Wait, then try again. |
 | "The code is not valid." | Wrong two-factor or recovery code. | Enter a fresh code. |
 | "Too many attempts. Please try again in N seconds." | Too many wrong codes. | Wait, then try again. |
@@ -104,18 +104,20 @@ Some setups connect to the store's own server with an access token instead of si
 - The permission check above still applies. The token's areas are checked in addition.
 - A missing area gives `forbidden` with "This MCP token lacks the mcp:<area> ability." The user needs a token with that area.
 
-| Area value | Covers |
-|---|---|
-| `mcp:content.read`, `mcp:content.write` | pages, blocks, widgets, menus, blog |
-| `mcp:catalog.read`, `mcp:catalog.write` | products, categories, brands, collections, barcodes, attributes, search merchandising rules |
-| `mcp:insights.read` | order and stock overviews, order statuses |
-| `mcp:inventory.read`, `mcp:inventory.write` | warehouses, sources, stock, stocktakes |
-| `mcp:sales.read`, `mcp:sales.write` | invoices, shipments, refunds, transactions, return requests, carts |
-| `mcp:marketing.read`, `mcp:marketing.write` | discounts, newsletters, reviews, shop activity |
-| `mcp:purchase.read`, `mcp:purchase.write` | suppliers and purchasing documents |
-| `mcp:reservation.read`, `mcp:reservation.write` | resources, bookings, tasks, maintenance, blackouts |
-| `mcp:settings.read`, `mcp:settings.write` | currencies, countries, states, units, taxes, payment methods, shipping methods |
-| `mcp:accounting.read` | financial statements |
+An area value is `mcp:`, then the area name, a dot, and `read` or `write`.
+
+| Area name | Access | Covers |
+|---|---|---|
+| `content` | `read`, `write` | pages, blocks, widgets, menus, blog |
+| `catalog` | `read`, `write` | products, categories, brands, collections, barcodes, attributes, search merchandising rules |
+| `insights` | `read` | order and stock overviews, order statuses |
+| `inventory` | `read`, `write` | warehouses, sources, stock, stocktakes |
+| `sales` | `read`, `write` | invoices, shipments, refunds, transactions, return requests, carts |
+| `marketing` | `read`, `write` | discounts, newsletters, reviews, shop activity |
+| `purchase` | `read`, `write` | suppliers and purchasing documents |
+| `reservation` | `read`, `write` | resources, bookings, tasks, maintenance, blackouts |
+| `settings` | `read`, `write` | currencies, countries, states, units, taxes, payment methods, shipping methods |
+| `accounting` | `read` | financial statements |
 
 ## Troubleshooting for the user
 
