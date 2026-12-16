@@ -219,8 +219,10 @@ For a room, also check `room_state`: an `out_of_service` room cannot be booked e
 
 ## References
 
-- [Bookable resources and room states](references/resources.md): types and their rules, every resource field, groups, labels, plan limit, the resource tools and `Lonio:reservation_room_state_update`, with a verified table example.
-- [Availability and bookings](references/availability-and-bookings.md): booking modes, time zones, both availability modes and their exact output, booking kinds, statuses, stay state, joined tables, drafts and expiry, the three booking tools, with verified examples.
-- [Blackouts and maintenance windows](references/blackouts-and-maintenance.md): the difference, effects on availability, bookings and room states, the housekeeping task, automations, the eight tools, with verified examples.
-- [Tasks and housekeeping](references/tasks-and-housekeeping.md): task types, statuses and allowed changes, effects on rooms, tasks the store plans itself, the five task tools, with a verified cleaning example.
+A line below that starts with a name in backticks points to a Markdown file in this skill's `references` folder. The file name is that name followed by a dot and `md`.
+
+- `resources` (Bookable resources and room states): types and their rules, every resource field, groups, labels, plan limit, the resource tools and `Lonio:reservation_room_state_update`, with a verified table example.
+- `availability-and-bookings` (Availability and bookings): booking modes, time zones, both availability modes and their exact output, booking kinds, statuses, stay state, joined tables, drafts and expiry, the three booking tools, with verified examples.
+- `blackouts-and-maintenance` (Blackouts and maintenance windows): the difference, effects on availability, bookings and room states, the housekeeping task, automations, the eight tools, with verified examples.
+- `tasks-and-housekeeping` (Tasks and housekeeping): task types, statuses and allowed changes, effects on rooms, tasks the store plans itself, the five task tools, with a verified cleaning example.
 - Undoing changes and recreating deleted records: the `undoing-lonio-changes` skill.

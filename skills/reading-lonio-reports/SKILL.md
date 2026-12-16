@@ -114,7 +114,7 @@ The range may cover at most 366 days. Use `per_page` 100 and four pages, or spli
 | `end` | string | `2026-11-30` |
 | `timezone` | string | `Europe/Vienna` |
 
-3. Present rates with the caveats in [references/reservation-report.md](references/reservation-report.md): occupancy counts bookings of every status, and overlapping bookings can push a rate over 100 %.
+3. Present rates with the caveats in the `reservation-report` reference file: occupancy counts bookings of every status, and overlapping bookings can push a rate over 100 %.
 
 ### Shop activity
 
@@ -153,7 +153,9 @@ The range may cover at most 366 days. Use `per_page` 100 and four pages, or spli
 
 ## Reference files
 
-- [references/sales-report.md](references/sales-report.md): `Lonio:reports_sales_read` in full: inputs, rows per report, what each figure means, days and time zones, marketplace invoices, errors.
-- [references/accounting-report.md](references/accounting-report.md): `Lonio:reports_accounting_read` in full: inputs, periods, audit logging, output, errors.
-- [references/reservation-report.md](references/reservation-report.md): `Lonio:reports_reservation_read` in full: each report's fields and how they are counted.
-- [references/commerce-analytics.md](references/commerce-analytics.md): `Lonio:marketing_commerce_analytics_read` in full: event types, scores, windows, presenting top lists.
+A line below that starts with a name in backticks points to a Markdown file in this skill's `references` folder. The file name is that name followed by a dot and `md`.
+
+- `sales-report`: `Lonio:reports_sales_read` in full: inputs, rows per report, what each figure means, days and time zones, marketplace invoices, errors.
+- `accounting-report`: `Lonio:reports_accounting_read` in full: inputs, periods, audit logging, output, errors.
+- `reservation-report`: `Lonio:reports_reservation_read` in full: each report's fields and how they are counted.
+- `commerce-analytics`: `Lonio:marketing_commerce_analytics_read` in full: event types, scores, windows, presenting top lists.

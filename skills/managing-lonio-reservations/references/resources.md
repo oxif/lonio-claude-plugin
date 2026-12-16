@@ -104,10 +104,10 @@ Inputs:
 |---|---|---|
 | `id` | string, optional | One resource in full, including `labels`. Leave out to list. |
 | `search` | string, optional | Part of the name. |
-| `filters.type` | enum, optional | `generic`, `room`, `table`, `staff`, `vehicle`. |
-| `filters.status` | enum, optional | `draft`, `active`, `inactive`. |
-| `filters.group_id` | string, optional | Resources of one group. |
-| `filters.active` | boolean, optional | The bookable flag. |
+| `type` in `filters` | enum, optional | `generic`, `room`, `table`, `staff`, `vehicle`. |
+| `status` in `filters` | enum, optional | `draft`, `active`, `inactive`. |
+| `group_id` in `filters` | string, optional | Resources of one group. |
+| `active` in `filters` | boolean, optional | The bookable flag. |
 | `per_page` | integer 1 to 100, optional | Default 20. |
 | `page` | integer, optional | Default 1. |
 

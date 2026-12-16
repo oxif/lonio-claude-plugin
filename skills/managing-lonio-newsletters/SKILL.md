@@ -183,7 +183,9 @@ Run this before creating or changing products, changing stock, or creating or sa
 
 ## Reference files
 
-- [references/templates.md](references/templates.md): channels, content format, the full placeholder list, subject and preview text, locales, template states, all three template tools, examples.
-- [references/segments.md](references/segments.md): audiences, who can receive a campaign, the `filters` object, slug rules, locking, all three segment tools, examples.
-- [references/campaigns.md](references/campaigns.md): types, statuses, editable drafts, provider connections, finding IDs, coupons, time zone, launch checks, consent and suppressions, all three campaign tools, examples.
-- [references/automations-and-analytics.md](references/automations-and-analytics.md): event types and what they send, automations triggered by other tools, the automation read tool, every analytics figure and how to read it.
+A line below that starts with a name in backticks points to a Markdown file in this skill's `references` folder. The file name is that name followed by a dot and `md`.
+
+- `templates`: channels, content format, the full placeholder list, subject and preview text, locales, template states, all three template tools, examples.
+- `segments`: audiences, who can receive a campaign, the `filters` object, slug rules, locking, all three segment tools, examples.
+- `campaigns`: types, statuses, editable drafts, provider connections, finding IDs, coupons, time zone, launch checks, consent and suppressions, all three campaign tools, examples.
+- `automations-and-analytics`: event types and what they send, automations triggered by other tools, the automation read tool, every analytics figure and how to read it.

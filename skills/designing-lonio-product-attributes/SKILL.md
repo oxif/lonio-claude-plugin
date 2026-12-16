@@ -212,7 +212,9 @@ Prefer a new attribute over changing the meaning of an existing one. Storage typ
 
 ## Reference files
 
-- [references/product-attributes.md](references/product-attributes.md): product attribute tools, types, options and swatches, labels, flags, system attributes, errors and verified examples.
-- [references/entity-attributes.md](references/entity-attributes.md): category, brand and collection attribute tools.
-- [references/attribute-sets.md](references/attribute-sets.md): attribute set tools, structure rules, effects on products and verified examples.
-- [references/schema-resource.md](references/schema-resource.md): the schema resource field by field, how to use it before product writes, and the `content_authoring` prompt.
+A line below that starts with a name in backticks points to a Markdown file in this skill's `references` folder. The file name is that name followed by a dot and `md`.
+
+- `product-attributes`: product attribute tools, types, options and swatches, labels, flags, system attributes, errors and verified examples.
+- `entity-attributes`: category, brand and collection attribute tools.
+- `attribute-sets`: attribute set tools, structure rules, effects on products and verified examples.
+- `schema-resource`: the schema resource field by field, how to use it before product writes, and the `content_authoring` prompt.
